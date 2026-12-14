@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../comun}
+\input{\RutaComun/preambulo}
+
+\begin{document}
+\Portada{Presupuesto y Estimación de Costos}{Línea base de costos, reservas y curva S}{CD-07}{1.1}{MR}{JC}{JC (Director)}
+
+\tableofcontents
+\newpage
+
+\section{Método de estimación}
+\begin{itemize}
+  \item \textbf{Ascendente (\emph{bottom-up}):} cada paquete de la EDT (CD-04) tiene horas estimadas por su responsable. Las horas de los paquetes de producto se contrastaron con los story points del backlog mediante \emph{planning poker}.
+  \item \textbf{Tarifa:} \Tarifa{} por hora, valor de referencia de un desarrollador junior en Arequipa. Las horas de los estudiantes no se pagan, pero se valorizan para medir el costo de oportunidad y aplicar EVM.
+  \item \textbf{Costos no laborales:} cotizaciones de los proveedores (Railway USD 5/mes, créditos OpenRouter USD 10) con tipo de cambio S/~\TC{} por USD; depreciación lineal de equipos a 36 meses.
+  \item \textbf{Reservas:} contingencia del 10\,\% del BAC, calculada a partir de la exposición de los riesgos (CD-08), y reserva de gestión del 5\,\% para riesgos no identificados.
+\end{itemize}
+
+\section{Presupuesto detallado}
+\Tabla{presupuesto}
+
+\begin{clave}[Resumen de la línea base de costos]
+\textbf{BAC:} \BAC \quad|\quad \textbf{Línea base de costos:} \LineaBase \quad|\quad \textbf{Presupuesto total:} \PresupuestoTotal\\
+El 88\,\% del costo es laboral (\HorasPlan{} h). El desembolso monetario planificado es de solo S/~93.75 (infraestructura e IA).
+\end{clave}
+
+\section{Distribución temporal (vinculada al cronograma)}
+\Tabla{presupuesto_sprint}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.85\textwidth,height=6cm,xlabel={Corte (fin de sprint)},ylabel={Soles acumulados},
+  xtick={0,1,2,3,4,5},xticklabels={S0,S1,S2,S3,S4,S5},ymin=0,ymajorgrids,grid style={gray!25},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/1000 sep={\,}},scaled y ticks=false,legend pos=north west]
+\addplot[very thick,cdazul,mark=*] coordinates {\CoordPres};
+\addplot[dashed,cdrojo,thick] coordinates {(0,15045) (5,15045)};
+\legend{Valor planificado acumulado (PV),Línea base con contingencia}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Curva S de la línea base de costos del MVP. El cierre académico (S/~750) se ejecuta en diciembre.}
+\end{center}
+
+\section{Integración con alcance y cronograma}
+\begin{itemize}
+  \item Cada fila de costo laboral corresponde a un entregable de nivel 1 de la EDT y tiene un responsable en la RACI (CD-06).
+  \item El costo de cada sprint se deriva de las horas planificadas en el cronograma (CD-05).
+  \item Para EVM, el sprint S0 (planificación) gana su valor al aprobarse la línea base; el resto del presupuesto del MVP se reparte entre las \SPbase{} SP: (BAC $-$ cierre $-$ S0) / \SPbase{} = \ValorSP{} por SP.
+  \item El cambio CR-05 (US21, 8 SP) se financió con la reserva de contingencia: \CostoCRcinco.
+\end{itemize}
+
+\section{Umbrales de control de costos}
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Indicador} & \textbf{Acción} & \textbf{Responsable}\\
+\midrule
+CPI $\geq 0.95$ & Seguimiento normal & MR\\
+$0.90 \leq$ CPI $< 0.95$ & Análisis de causa en la retrospectiva; ajuste de estimaciones & MR, DH\\
+CPI $< 0.90$ & Acción correctiva formal; evaluar uso de la reserva de contingencia & MR $\rightarrow$ CCB\\
+Uso de la reserva de gestión & Requiere aprobación del patrocinador & JC\\
+\bottomrule
+\end{tabularx}
+\end{document}

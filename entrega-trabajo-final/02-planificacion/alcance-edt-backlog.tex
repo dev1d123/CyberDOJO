@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../comun}
+\input{\RutaComun/preambulo}
+
+\begin{document}
+\Portada{Plan de Gestión del Alcance}{Enunciado del alcance, EDT y product backlog priorizado}{CD-04}{1.3}{MA}{JC, DH}{JC (PO)}
+
+\tableofcontents
+\newpage
+
+\section{Enunciado del alcance del proyecto}
+\subsection{Descripción del producto}
+CyberDOJO es una aplicación web (SPA + API REST) en la que niños de 6 a 12 años practican cómo resistir ataques de ingeniería social. Conversan con un antagonista simulado por IA en 6 escenarios (islas), responden quizzes por edad y avanzan en un sistema de progresión con mascotas, tienda y logros.
+
+\subsection{Criterios de aceptación del producto}
+\begin{enumerate}
+  \item Todas las historias \textit{Must} del backlog cumplen su criterio de aceptación y la Definición de Terminado (DoD).
+  \item La aplicación funciona en producción (\Demo) con el backend en \Api.
+  \item Una partida se gana resistiendo 3 intentos y se pierde al revelar datos sensibles (3 vidas), con un máximo de 10 mensajes del usuario.
+  \item Existe documentación de instalación, de arquitectura y de uso, además del API en Swagger.
+\end{enumerate}
+
+\subsection{Entregables del proyecto}
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Tipo} & \textbf{Entregable} & \textbf{EDT}\\
+\midrule
+Producto & Frontend Vue 3 desplegado en Vercel & 1.4\\
+Producto & API REST Django con 7 módulos, desplegada en Railway con PostgreSQL & 1.3\\
+Producto & Servicio de IA conversacional con 6 escenarios y detección de datos sensibles & 1.5\\
+Producto & Pruebas automatizadas, configuración de despliegue y documentación técnica y de usuario & 1.6\\
+Gestión & Acta, validación, viabilidad, plan de alcance, cronograma, RACI, presupuesto, riesgos & 1.1.1--1.1.2\\
+Gestión & Tablero, informes de avance, registro de cambios, seguimiento de riesgos y acciones & 1.1.3\\
+Gestión & Acta de aceptación, informe de cierre y lecciones aprendidas & 1.1.4\\
+Académico & Propuesta de artículo, diapositivas y guion de sustentación & 1.7\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Exclusiones del alcance}
+\begin{itemize}
+  \item Aplicación móvil nativa (iOS/Android); la versión web es \emph{responsive}.
+  \item Panel para padres y docentes con reportes (CR-09, diferido a la fase 2).
+  \item Pasarela de pagos y activación del plan Pro (CR-10, rechazado para este proyecto).
+  \item Integración con LMS (Moodle), multilenguaje y modelos de IA propios.
+  \item Motor de jerga como módulo independiente (CR-02: integrado en Preferencias).
+\end{itemize}
+
+\subsection{Supuestos y restricciones}
+Se mantienen los del Acta (CD-01). La restricción principal de alcance es la capacidad del equipo: \HorasPlan{} horas en total (96 h por integrante).
+
+\section{Estructura de Desglose del Trabajo (EDT)}
+La EDT está orientada a entregables y tiene 3 niveles: el proyecto, 7 entregables principales y 32 paquetes de trabajo. Cada paquete tiene un responsable y horas estimadas, que son la base del presupuesto (CD-07) y del cronograma (CD-05). Por la regla del 100\,\%, la suma de los paquetes es igual al total del proyecto.
+
+\begin{landscape}
+\thispagestyle{empty}
+\begin{center}
+\resizebox{\linewidth}{!}{\Tabla{edt_arbol}}
+\captionof{figure}{EDT de CyberDOJO (horas planificadas y responsable por paquete)}
+\end{center}
+\end{landscape}
+
+\subsection{Diccionario de la EDT (resumen)}
+\Tabla{edt}
+
+\section{Product backlog priorizado}
+El backlog traduce los paquetes de producto de la EDT (1.3 a 1.6) en historias de usuario estimadas en \emph{story points} (SP, escala Fibonacci, \emph{planning poker}) y priorizadas con MoSCoW. La línea base tiene \SPbase{} SP en 20 historias. La historia US21 (8 SP) se agregó con el cambio aprobado CR-05, por lo que el alcance final es de \SPtotal{} SP.
+
+\Tabla{backlog}
+
+\subsection{Distribución planificada por sprint}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=16pt,width=0.85\textwidth,height=5.2cm,symbolic x coords={S1,S2,S3,S4,S5},xtick=data,
+  ylabel={Story points},ymin=0,ymax=55,nodes near coords,ymajorgrids,grid style={gray!25}]
+\addplot[fill=cdazul] coordinates {(S1,36) (S2,45) (S3,29) (S4,18) (S5,18)};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Compromiso planificado de SP por sprint (línea base)}
+\end{center}
+
+\section{Definición de Listo (DoR) y de Terminado (DoD)}
+\begin{tabularx}{\textwidth}{@{}X X@{}}
+\toprule
+\textbf{Definition of Ready} & \textbf{Definition of Done}\\
+\midrule
+\begin{itemize}[leftmargin=*]
+  \item Historia en formato “Como… quiero… para…”
+  \item Criterio de aceptación verificable
+  \item Estimada en SP por el equipo
+  \item Trazada a un paquete de la EDT
+  \item Dependencias identificadas (API/DTO)
+\end{itemize} &
+\begin{itemize}[leftmargin=*]
+  \item Código en rama \texttt{feature/*} integrado por \emph{pull request} revisado
+  \item Endpoint documentado en Swagger y DTO tipado
+  \item Probado de forma manual o automática según el criterio
+  \item Desplegado en producción sin errores de build
+  \item Aceptado por el PO en la revisión del sprint
+\end{itemize}\\
+\bottomrule
+\end{tabularx}
+
+\section{Gestión del alcance durante la ejecución}
+\begin{itemize}
+  \item \textbf{Validar el alcance:} revisión de sprint con el PO; el resultado se registra en el Acta de Aceptación (CD-14).
+  \item \textbf{Controlar el alcance:} cualquier historia nueva o cambio de criterio pasa por el Comité de Control de Cambios (CD-11). Hubo 10 solicitudes: 8 aprobadas, 1 diferida y 1 rechazada.
+  \item \textbf{Trazabilidad:} historia $\rightarrow$ paquete EDT $\rightarrow$ rama/PR $\rightarrow$ criterio de aceptación $\rightarrow$ acta (matriz completa en el Informe de Cierre, CD-15).
+\end{itemize}
+\end{document}

@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../comun}
+\input{\RutaComun/preambulo}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{cdgris},frame=single,rulecolor=\color{black!20},breaklines=true,columns=fullflexible,literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1}
+
+\begin{document}
+\Portada{Documentación Técnica y de Usuario}{Arquitectura, instalación, despliegue, operación y guía de uso}{CD-13}{1.0}{MA}{MR, DH}{JC (PO)}
+
+\tableofcontents
+\newpage
+
+\section{Propósito y trazabilidad}
+Este documento corresponde al paquete 1.6.3 de la EDT y a la historia US19. Describe cómo está construido CyberDOJO, cómo instalarlo y desplegarlo de forma reproducible y cómo lo usan los niños, los padres y los administradores.
+
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Sección} & \textbf{Entregable del alcance que documenta} & \textbf{EDT / HU}\\
+\midrule
+2--4 & Arquitectura, backend, frontend y modelo de datos & 1.2.2, 1.2.3, 1.3, 1.4\\
+5 & API REST & 1.3, US19\\
+6--7 & Instalación local y despliegue & 1.6.2, US13\\
+8 & Pruebas & 1.6.1, US18\\
+9 & Guía de usuario (niño, padre/docente) & 1.4, US02--US21\\
+10 & Guía del administrador & 1.3.5, 1.3.6\\
+\bottomrule
+\end{tabularx}
+
+\section{Arquitectura del sistema}
+\begin{center}
+\begin{tikzpicture}[
+  b/.style={draw=cdazul,fill=cdceleste,rounded corners=3pt,align=center,font=\small,text width=3.4cm,minimum height=1.2cm},
+  e/.style={draw=black!50,fill=cdgris,rounded corners=3pt,align=center,font=\small,text width=3.2cm,minimum height=1.1cm},
+  a/.style={-{Stealth},thick,cdazul}]
+\node[e] (U) at (0,0) {\textbf{Usuario}\\navegador web};
+\node[b] (F) at (4.6,0) {\textbf{Frontend SPA}\\Vue 3 + TS + Vite\\\scriptsize Vercel (CDN)};
+\node[b] (B) at (4.6,-2.6) {\textbf{API REST}\\Django 6 + DRF\\\scriptsize Railway (Gunicorn)};
+\node[e] (DB) at (0,-2.6) {\textbf{PostgreSQL}\\\scriptsize Railway, SSL};
+\node[e] (L) at (9.6,-2.6) {\textbf{OpenRouter}\\\scriptsize Seed 1.6 Flash / Gemini 2.5 Flash};
+\node[e] (C) at (9.6,0) {\textbf{Cloudinary}\\\scriptsize avatares, mascotas};
+\node[e] (S) at (4.6,-5) {\textbf{Swagger / Admin}\\\scriptsize /swagger/, /admin/};
+\draw[a] (U)--node[above,font=\scriptsize]{HTTPS}(F);
+\draw[a] (F)--node[right,font=\scriptsize]{REST + JWT}(B);
+\draw[a] (B)--node[above,font=\scriptsize]{ORM}(DB);
+\draw[a] (B)--node[above,font=\scriptsize]{prompt + historial}(L);
+\draw[a] (F)--node[above,font=\scriptsize]{imágenes}(C);
+\draw[a] (B)--(C);
+\draw[a] (B)--(S);
+\end{tikzpicture}
+\captionof{figure}{Arquitectura de despliegue de CyberDOJO}
+\end{center}
+
+\textbf{Decisiones de arquitectura:} (1) SPA desacoplada de la API para desplegarlas por separado. (2) JWT sin estado (acceso 1 h, refresco 7 d). (3) La lógica del juego (vidas, intentos, puntos) vive en el servidor, para que el cliente no pueda alterarla. (4) Doble red de seguridad para datos sensibles: expresiones regulares en el servidor más el análisis del LLM. (5) Límites de mensajes por partida para acotar el costo (CR-07).
+
+\section{Módulos del backend}
+\begin{tabularx}{\textwidth}{@{}l X X@{}}
+\toprule
+\textbf{App} & \textbf{Modelos principales} & \textbf{Responsabilidad}\\
+\midrule
+cyberUser & CyberUser, Country, RiskLevel, Preferences & Usuarios, autenticación JWT, perfil y preferencias (volumen, edad, tono)\\
+simulation & Scenario, GameSession, ChatMessage, SensitivePattern & Simulación con IA, sesiones, detección de datos sensibles, fin de juego\\
+quiz & AudienceSegment, RiskCategory, Quiz, QuizQuestion, QuizAlternative, QuizHint, QuizSession, QuizAnswer & Quiz RF-03 por edad y categoría\\
+onboarding & OnboardingQuestion, AnswerOption, OnboardingResponse, UserStatistic, GlobalStatistic & Cuestionario inicial y nivel de riesgo\\
+progression & ProgressionLevel, CosmeticItem, UserInventory, UserProgress, Achievement, UserAchievement, CreditTransaction & XP, niveles, cybercreds, tienda, logros\\
+pets & Pet, PetState, UserPet & Mascotas virtuales y equipamiento\\
+minigames & Minigame, SwipeQuestion, MinigameSession, SwipeResponse & Minijuegos de refuerzo\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Flujo de una partida de simulación}
+\begin{enumerate}
+  \item \texttt{POST /api/simulation/session/start-role/} con \texttt{scenario\_id}: crea la \texttt{GameSession} con una copia del escenario y pide al LLM el mensaje inicial del antagonista.
+  \item \texttt{POST /api/simulation/chat/} con \texttt{session\_id} y \texttt{message}: valida el JWT y la propiedad de la sesión, guarda el mensaje, envía el historial al LLM y guarda la respuesta.
+  \item El servidor revisa los \texttt{SensitivePattern} (teléfono, correo, contraseña, dirección…). Si hay coincidencia, marca \texttt{is\_dangerous} y descuenta una vida.
+  \item Fin de juego: \texttt{won} con 3 evasiones seguras; \texttt{failed} al quedarse sin vidas; \texttt{limit\_reached} al llegar a 10 mensajes del usuario. Al terminar se calculan los puntos con multiplicador, se acreditan cybercreds y se evalúan los logros.
+\end{enumerate}
+
+\section{Frontend}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Carpeta} & \textbf{Contenido}\\
+\midrule
+\texttt{src/pages} & 13 páginas: Home, Login, Register, ProfileSetup, Onboarding, Results, Dashboard, HistoryMode, Simulation, Challenges, Shop, Profile, Achievements, y \texttt{quiz/} (QuizList, QuizDetail)\\
+\texttt{src/services} & 11 servicios de API: auth, user, country, onboarding, simulation, quiz, pet, cosmetic, achievement, audio, tts\\
+\texttt{src/components} & Navbar, PetViewer (3D), PetSpeechBubble, AudioControls, AchievementToast, componentes de preguntas, history, shop, quiz, challenges\\
+\texttt{src/dto} & Interfaces TypeScript alineadas con Swagger\\
+\texttt{src/config/api.config.ts} & URL base del API (variable \texttt{VITE\_API\_BASE\_URL})\\
+\bottomrule
+\end{tabularx}
+
+\section{Referencia de la API}
+La documentación interactiva completa está en \texttt{/swagger/} y \texttt{/redoc/}. Endpoints principales:
+
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+\textbf{Método} & \textbf{Ruta} & \textbf{Descripción}\\
+\midrule
+POST & \texttt{/api/users/…} & Registro, login (JWT), perfil y preferencias\\
+POST & \texttt{/api/simulation/session/start-role/} & Inicia una partida de un escenario\\
+GET & \texttt{/api/simulation/session/resume/} & Recupera la partida activa\\
+POST & \texttt{/api/simulation/chat/} & Envía un mensaje y recibe la respuesta y el estado del juego\\
+GET & \texttt{/api/simulation/session/<id>/messages/} & Historial de la sesión\\
+GET & \texttt{/api/simulation/scenarios/} & Lista de escenarios activos\\
+GET/POST & \texttt{/api/quiz/…} & Quizzes, preguntas, sesiones y respuestas\\
+GET/POST & \texttt{/api/onboarding/…} & Preguntas, opciones, respuestas y estadísticas\\
+GET/POST & \texttt{/api/progression/…} & Progreso, tienda (\texttt{shop/}), inventario y logros\\
+GET/POST & \texttt{/api/pets/…}, \texttt{/api/minigames/…} & Mascotas y minijuegos\\
+\bottomrule
+\end{tabularx}
+
+\section{Instalación local (reproducible)}
+\textbf{Requisitos:} Python 3.10 o superior, Node.js 18 o superior, Git.
+
+\begin{lstlisting}[language=bash]
+# 1. Clonar
+git clone https://github.com/dev1d123/CyberDOJO.git
+cd CyberDOJO/backend/cyberkids
+
+# 2. Entorno virtual y dependencias
+python -m venv venv
+venv\Scripts\activate            # Windows  (Linux/macOS: source venv/bin/activate)
+pip install -r requirements.txt
+
+# 3. Variables de entorno: crear .env (ver tabla siguiente)
+
+# 4. Base de datos y datos iniciales
+python manage.py migrate
+python manage.py populate_countries
+python manage.py populate_scenarios
+python manage.py seed_initial_data
+python manage.py seed_quizzes
+python manage.py populate_achievements
+python manage.py createsuperuser
+python manage.py runserver        # http://127.0.0.1:8000
+
+# 5. Frontend (otra terminal)
+cd CyberDOJO/frontend/cyberKids
+npm install
+echo VITE_API_BASE_URL=http://localhost:8000/api > .env.local
+npm run dev                       # http://localhost:5173
+\end{lstlisting}
+
+\begin{tabularx}{\textwidth}{@{}l X c@{}}
+\toprule
+\textbf{Variable (backend)} & \textbf{Descripción} & \textbf{Requerida}\\
+\midrule
+\texttt{SECRET\_KEY} & Clave de Django (generar una propia) & Sí\\
+\texttt{DEBUG} & \texttt{True} en local, \texttt{False} en producción & Sí\\
+\texttt{GEMINI\_API\_KEY} & Clave de OpenRouter/Gemini para el LLM & Sí\\
+\texttt{DATABASE\_URL} & PostgreSQL; si no existe se usa SQLite local & Producción\\
+\texttt{CLOUDINARY\_CLOUD\_NAME / \_API\_KEY / \_API\_SECRET} & Credenciales de Cloudinary & Sí\\
+\texttt{ALLOWED\_HOSTS}, \texttt{CORS\_ALLOWED\_ORIGINS} & Dominios permitidos & Producción\\
+\bottomrule
+\end{tabularx}
+
+\begin{alerta}[Seguridad]
+Nunca se versionan valores reales de estas variables (riesgo R07). Se configuran en el archivo \texttt{.env} local (incluido en \texttt{.gitignore}) o en el panel de Railway, Vercel o Render.
+\end{alerta}
+
+\section{Despliegue}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{Plataforma} & \textbf{Procedimiento}\\
+\midrule
+Vercel (frontend) & Proyecto conectado al repositorio; directorio \texttt{frontend/cyberKids}; build \texttt{npm run build}; salida \texttt{dist}; variable \texttt{VITE\_API\_BASE\_URL}. Cada push a \texttt{main} despliega automáticamente.\\
+Railway (backend) & Servicio Python con \texttt{Procfile} (Gunicorn) y PostgreSQL administrado. \texttt{DATABASE\_URL} se inyecta sola. Ejecutar \texttt{migrate} y \texttt{collectstatic} en cada despliegue.\\
+Render (contingencia, CR-08) & \texttt{render.yaml} define el servicio web Docker (\texttt{backend/Dockerfile}), PostgreSQL, Redis y el sitio estático del frontend con reescritura a \texttt{index.html}.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Checklist de despliegue (AC-02, AC-06):} versión fija de Pillow; \texttt{CORS\_ALLOWED\_ORIGINS} y \texttt{ALLOWED\_HOSTS} con el dominio de producción; \texttt{VITE\_API\_BASE\_URL} apuntando a producción y no a \texttt{localhost}; \texttt{DEBUG=False}; prueba de humo de login, inicio de partida y quiz.
+
+\section{Pruebas}
+\begin{lstlisting}[language=bash]
+cd backend/cyberkids
+python manage.py test                              # todas las pruebas
+python manage.py test apps.simulation.tests_chat   # flujo de chat y fin de juego
+python manage.py test apps.simulation.tests_llm_flow
+python manage.py test apps.quiz
+cd ../../frontend/cyberKids && npm run build       # verificación de tipos y build
+\end{lstlisting}
+
+\textbf{Pruebas manuales por release:} (1) ganar una isla resistiendo 3 intentos; (2) perder revelando un teléfono o correo de prueba; (3) llegar al límite de 10 mensajes; (4) completar un quiz y comprobar que se suman los cybercreds; (5) comprar y equipar una mascota; (6) desbloquear y reclamar un logro.
+
+\section{Guía de usuario}
+\subsection{Para el niño}
+\begin{enumerate}
+  \item \textbf{Registrarse:} elegir un alias (no el nombre real), la edad y el país. La mascota inicial se asigna automáticamente.
+  \item \textbf{Onboarding:} responder las preguntas iniciales; el sistema calcula tu nivel de riesgo y adapta la dificultad.
+  \item \textbf{Dashboard:} desde aquí entras al modo historia, los retos (quizzes), la tienda, los logros y tu perfil. El tour guiado te explica cada botón.
+  \item \textbf{Modo historia:} elige una isla. Un personaje intentará engañarte para que le des datos.
+  \begin{itemize}
+    \item \textbf{Ganas} si resistes sus 3 intentos sin dar tu teléfono, correo, contraseña, dirección ni nombre completo.
+    \item \textbf{Pierdes una vida} cada vez que revelas un dato. Con 3 vidas perdidas, la partida termina y puedes reintentar.
+    \item Tienes como máximo 10 mensajes por partida.
+  \end{itemize}
+  \item \textbf{Retos (quiz):} responde preguntas de tu grupo de edad. Puedes pedir pistas a tu mascota, y las monedas que ganes se suman a tus cybercreds.
+  \item \textbf{Tienda y mascotas:} usa tus cybercreds para comprar cosméticos y mascotas, y equípalas para verlas en 3D.
+  \item \textbf{Logros:} se desbloquean solos; entra a reclamar la recompensa.
+  \item \textbf{Audio:} ajusta la música, los efectos y la voz de la mascota con los controles de volumen. Tus preferencias se guardan.
+\end{enumerate}
+
+\subsection{Para padres y docentes}
+\begin{itemize}
+  \item Acompañen la primera sesión y conversen después sobre por qué el personaje era sospechoso.
+  \item El perfil muestra las respuestas del onboarding y el progreso del niño (nivel, partidas jugadas y ganadas).
+  \item Para clases: asignar una isla por sesión y discutir las estrategias del antagonista (urgencia, premio falso, suplantación).
+\end{itemize}
+
+\section{Guía del administrador}
+\begin{itemize}
+  \item \textbf{Django Admin} (\texttt{/admin/}): gestionar escenarios (nombre, objetivo del antagonista, dificultad, puntos, tipo de amenaza, activo), patrones sensibles (expresión regular, tipo de dato, severidad), quizzes, logros y cosméticos.
+  \item \textbf{Nuevo escenario:} crearlo en Admin o con \texttt{populate\_scenarios}; probar ganar y perder antes de activarlo (riesgo R03).
+  \item \textbf{Monitoreo de costos:} revisar el panel de OpenRouter cada semana (disparador de R02: más de USD 5 por semana).
+\end{itemize}
+
+\section{Solución de problemas}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} X X@{}}
+\toprule
+\textbf{Síntoma} & \textbf{Causa probable} & \textbf{Solución}\\
+\midrule
+401 en \texttt{/start-role/} & Token JWT ausente o expirado & Volver a iniciar sesión; revisar \texttt{localStorage}\\
+El chat no responde & Clave LLM inválida o sin saldo & Revisar \texttt{GEMINI\_API\_KEY} y el saldo en OpenRouter\\
+504 Gateway Timeout & Respuesta del LLM de más de 10 s en un entorno serverless & Usar el modelo rápido; servir el LLM desde Railway\\
+Error de conexión al API & \texttt{VITE\_API\_BASE\_URL} apunta a localhost & Corregir la variable en Vercel y redesplegar\\
+No aparecen escenarios & Datos no cargados & \texttt{python manage.py populate\_scenarios}\\
+\bottomrule
+\end{tabularx}
+\end{document}

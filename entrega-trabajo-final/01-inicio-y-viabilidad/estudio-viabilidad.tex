@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../comun}
+\input{\RutaComun/preambulo}
+
+\begin{document}
+\Portada{Estudio de Viabilidad}{Técnica, operativa, legal, económica y de emprendimiento}{CD-03}{1.1}{JC, MR}{EC}{Docente / Patrocinador}
+
+\tableofcontents
+\newpage
+
+\section{Resumen ejecutivo}
+CyberDOJO es \textbf{técnicamente viable}: el MVP ya opera en producción con un stack maduro y de bajo costo. Es \textbf{operativamente viable} porque el equipo domina las tecnologías y la operación requiere poca infraestructura. Es \textbf{legalmente viable} si se mantiene la política de no almacenar datos personales reales de menores. En lo \textbf{económico}, el costo marginal por usuario es muy bajo (USD 0.077/mes en el plan gratuito) y el plan Pro tiene un margen bruto de 80.7\,\%. En el escenario base a 3 años, el VAN es de S/~46\,787 (tasa 15\,\%) y la TIR de 83.4\,\%. El resultado depende sobre todo de la tasa de conversión a Pro: en el escenario pesimista el VAN es negativo. Por eso la estrategia combina el canal familias (B2C) con licencias a colegios (B2B).
+
+\section{Viabilidad técnica}
+\begin{tabularx}{\textwidth}{@{}p{3cm} X p{3cm}@{}}
+\toprule
+\textbf{Componente} & \textbf{Solución adoptada y justificación} & \textbf{Madurez}\\
+\midrule
+Frontend & Vue 3 + TypeScript + Vite; SPA servida por la CDN de Vercel & Alta (en producción)\\
+Backend & Django 6 + Django REST Framework, JWT (simplejwt), Swagger (drf-yasg) & Alta\\
+Datos & PostgreSQL administrado (Railway), migraciones reproducibles & Alta\\
+IA conversacional & OpenRouter: Bytedance Seed 1.6 Flash (gratuito) y Gemini 2.5 Flash (premium); timeout y respuesta de contingencia & Media: depende del proveedor (R01, R10)\\
+Media & Cloudinary (avatares, mascotas, sprites) & Alta\\
+Seguridad & HTTPS, CORS restringido, CSRF, patrones de datos sensibles, límites por partida & Media-alta\\
+Contingencia & Configuración alternativa de despliegue en Render (\texttt{render.yaml}, CR-08) & Disponible\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Riesgos técnicos principales:} la latencia del LLM en entornos serverless (materializado y mitigado, R01) y la calidad del contenido generado para menores (R03), que se controla con prompts por escenario y detección de patrones en el servidor.
+
+\section{Viabilidad operativa}
+\begin{itemize}
+  \item \textbf{Equipo:} cinco estudiantes de Ingeniería de Sistemas con roles definidos (PO, SM, backend, IA, QA/DevOps). Las competencias cubren todo el stack.
+  \item \textbf{Operación:} despliegue continuo desde GitHub (Vercel y Railway). Los escenarios, quizzes y logros se administran desde Django Admin sin tocar código.
+  \item \textbf{Soporte:} documentación técnica y de usuario (CD-13), README y Swagger. Tiempo estimado de operación: 4 h/semana para el MVP.
+  \item \textbf{Adopción:} interfaz pensada para niños (mascota guía, tour, audio), validada con el protocolo de usabilidad (CD-02).
+\end{itemize}
+
+\section{Viabilidad legal y ética}
+\begin{itemize}
+  \item \textbf{Ley N.° 29733} (Protección de Datos Personales) y su reglamento: el tratamiento de datos de menores requiere el consentimiento de los padres. CyberDOJO solo pide alias, edad, país y correo del adulto; la simulación \emph{entrena} a no revelar datos y los patrones sensibles se detectan y bloquean.
+  \item \textbf{Código de los Niños y Adolescentes (Perú):} el contenido es educativo. Los antagonistas se limitan a técnicas de ingeniería social sin contenido violento ni sexual (prompts restringidos, riesgo R03).
+  \item \textbf{Licencia del software:} MIT (repositorio público), compatible con un modelo de negocio basado en servicio (SaaS).
+  \item \textbf{Términos de proveedores:} el uso de OpenRouter, Vercel, Railway y Cloudinary cumple sus términos para aplicaciones educativas.
+\end{itemize}
+
+\section{Viabilidad económica}
+\subsection{Costo del proyecto (inversión inicial)}
+La inversión es el presupuesto total del proyecto (CD-07): \textbf{\PresupuestoTotal}. El componente principal son las horas del equipo valoradas a \Tarifa/h; el desembolso en efectivo real fue de solo \EfectivoReal{} (infraestructura, IA y validación).
+
+\subsection{Unit economics (datos de producción)}
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\toprule
+\textbf{Métrica} & \textbf{Valor}\\
+\midrule
+Límite de mensajes por partida & 12 (10 del usuario + respuestas)\\
+Tokens de entrada / salida promedio por petición & 2\,200 / 450\\
+Infraestructura fija (Railway) & USD 5.00/mes\\
+Costo por usuario gratuito (20 partidas/mes, Seed 1.6 Flash) & USD 0.077/mes\\
+Costo por usuario Pro (50 partidas/mes, Gemini 2.5 Flash) & USD 0.955/mes\\
+Precio plan Pro & USD 4.99/mes\\
+\textbf{Margen bruto del plan Pro} & \textbf{80.7\,\%}\\
+1\,000 usuarios gratuitos activos & < USD 80/mes\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Modelo de negocio (lienzo resumido)}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.4cm} X@{}}
+\toprule
+Segmentos & Familias con hijos de 6 a 12 años (B2C); colegios primarios privados y públicos (B2B/B2G)\\
+Propuesta de valor & Práctica segura y adaptativa contra la ingeniería social, con gamificación\\
+Canales & Web (PWA), redes sociales de padres, ferias escolares, alianzas con APAFA y UGEL\\
+Relación & Freemium con autoservicio; acompañamiento a colegios con capacitación docente\\
+Ingresos & Plan Pro USD 4.99/mes; licencia institucional S/~1\,500/año por colegio\\
+Recursos clave & Plataforma, escenarios y prompts curados, equipo técnico\\
+Actividades clave & Diseño de escenarios, curación de contenido, desarrollo, soporte\\
+Socios clave & OpenRouter, Vercel, Railway, Cloudinary; instituciones educativas\\
+Costos & LLM por uso, infraestructura, mantenimiento (2 desarrolladores a tiempo parcial), marketing\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Supuestos de la proyección (3 años)}
+\begin{tabularx}{\textwidth}{@{}X r r r@{}}
+\toprule
+\textbf{Supuesto} & \textbf{Año 1} & \textbf{Año 2} & \textbf{Año 3}\\
+\midrule
+Usuarios activos promedio & 3\,000 & 9\,000 & 20\,000\\
+Conversión a Pro & 3\,\% & 4\,\% & 5\,\%\\
+Colegios con licencia & 4 & 12 & 25\\
+Infraestructura (S/) & 600 & 1\,800 & 4\,200\\
+Marketing (S/) & 3\,000 & 6\,000 & 10\,000\\
+Mantenimiento y soporte (S/) & 12\,000 & 24\,000 & 36\,000\\
+\bottomrule
+\end{tabularx}
+\small Tipo de cambio S/~\TC{} por USD; comisión de pasarela 5\,\% sobre ingresos Pro; impuesto a la renta del Régimen MYPE Tributario 10\,\% sobre utilidad positiva; tasa de descuento 15\,\%.\normalsize
+
+\subsection{Flujo de caja proyectado (S/)}
+\begin{tabularx}{\textwidth}{@{}X r r r r@{}}
+\toprule
+\textbf{Concepto} & \textbf{Año 0} & \textbf{Año 1} & \textbf{Año 2} & \textbf{Año 3}\\
+\midrule
+Ingresos plan Pro & -- & 20\,210 & 80\,838 & 224\,550\\
+Ingresos licencias B2B & -- & 6\,000 & 18\,000 & 37\,500\\
+\textbf{Ingresos totales} & -- & \textbf{26\,210} & \textbf{98\,838} & \textbf{262\,050}\\
+Costo LLM (gratuitos + Pro) & -- & $-$13\,951 & $-$45\,409 & $-$108\,810\\
+Infraestructura & -- & $-$600 & $-$1\,800 & $-$4\,200\\
+Marketing & -- & $-$3\,000 & $-$6\,000 & $-$10\,000\\
+Mantenimiento y soporte & -- & $-$12\,000 & $-$24\,000 & $-$36\,000\\
+Comisiones de pago & -- & $-$1\,010 & $-$4\,042 & $-$11\,228\\
+\textbf{Utilidad antes de impuestos} & -- & \textbf{$-$4\,352} & \textbf{17\,588} & \textbf{91\,813}\\
+Impuesto (10\,\%) & -- & 0 & $-$1\,759 & $-$9\,181\\
+Inversión inicial & $-$15\,729 & -- & -- & --\\
+\rowcolor{cdceleste}\textbf{Flujo neto} & \textbf{$-$15\,729} & \textbf{$-$4\,352} & \textbf{15\,829} & \textbf{82\,631}\\
+Flujo acumulado & $-$15\,729 & $-$20\,081 & $-$4\,252 & 78\,379\\
+\bottomrule
+\end{tabularx}
+
+\begin{clave}[Indicadores financieros — escenario base]
+\textbf{VAN (15\,\%) = S/~46\,787} \quad|\quad \textbf{TIR = 83.4\,\%} \quad|\quad \textbf{Recuperación: año 3} (el flujo acumulado se vuelve positivo en el tercer año) \quad|\quad \textbf{Punto de equilibrio operativo:} unos 262 suscriptores Pro (con 3\,\% de conversión, unos 8\,700 usuarios activos), que se alcanza en el año 2.
+\end{clave}
+
+\subsection{Análisis de sensibilidad}
+\begin{tabularx}{\textwidth}{@{}X r r r@{}}
+\toprule
+\textbf{Escenario} & \textbf{VAN (S/)} & \textbf{TIR} & \textbf{Decisión}\\
+\midrule
+Pesimista (conversión y colegios al 50\,\%) & $-$55\,189 & No existe & No viable sin cambios\\
+\rowcolor{cdceleste}Base & 46\,787 & 83.4\,\% & Viable\\
+Optimista (conversión +25\,\%, colegios +50\,\%) & 106\,154 & 150.9\,\% & Muy viable\\
+\bottomrule
+\end{tabularx}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=5.6cm,ybar,bar width=14pt,symbolic x coords={Año 0,Año 1,Año 2,Año 3},xtick=data,
+  ylabel={Flujo neto (miles S/)},legend style={at={(0.02,0.98)},anchor=north west,font=\footnotesize},ymajorgrids,grid style={gray!25},
+  nodes near coords,nodes near coords style={font=\tiny},every node near coord/.append style={/pgf/number format/fixed,/pgf/number format/precision=1}]
+\addplot[fill=cdrojo!70] coordinates {(Año 0,-15.7) (Año 1,-15.2) (Año 2,-22.7) (Año 3,-13.8)};
+\addplot[fill=cdazul] coordinates {(Año 0,-15.7) (Año 1,-4.4) (Año 2,15.8) (Año 3,82.6)};
+\addplot[fill=cdacento] coordinates {(Año 0,-15.7) (Año 1,2.3) (Año 2,38.0) (Año 3,138.6)};
+\legend{Pesimista,Base,Optimista}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Flujo neto anual por escenario}
+\end{center}
+
+\textbf{Lectura:} la variable crítica es la \textbf{conversión a Pro}, porque los usuarios gratuitos generan costo de LLM sin ingreso. Medidas para el escenario pesimista: (1) priorizar licencias B2B, que tienen un costo marginal bajo; (2) bajar a 15 las partidas gratuitas al mes; (3) usar el modelo gratuito también en partidas de baja dificultad del plan Pro; (4) buscar financiamiento no reembolsable (concursos de innovación social y \emph{hackathons} como HackOdiseia4Good).
+
+\section{Viabilidad de emprendimiento}
+\subsection{Mercado}
+\begin{tabularx}{\textwidth}{@{}l X r@{}}
+\toprule
+\textbf{Nivel} & \textbf{Definición} & \textbf{Estimación}\\
+\midrule
+TAM & Niños de 6 a 12 años en el Perú & $\approx$ 3.9 millones\\
+SAM & Niños con acceso a Internet en zonas urbanas & $\approx$ 2.3 millones\\
+SOM (año 3) & Usuarios activos alcanzables & 20\,000 (0.9\,\% del SAM)\\
+\bottomrule
+\end{tabularx}
+\small Estimaciones de orden de magnitud a partir de proyecciones poblacionales nacionales; deben refinarse con datos oficiales del INEI antes de buscar inversión.\normalsize
+
+\subsection{Análisis FODA}
+\begin{center}
+\begin{tabular}{|p{7.4cm}|p{7.4cm}|}
+\hline
+\rowcolor{cdverde!25}\textbf{Fortalezas} & \textbf{Oportunidades}\\ \hline
+\begin{itemize}[leftmargin=*]
+\item MVP funcional y desplegado
+\item Práctica conversacional con IA (diferencial)
+\item Costo marginal muy bajo por usuario
+\item Contenido en español y contexto local
+\end{itemize} &
+\begin{itemize}[leftmargin=*]
+\item Interés creciente en ciudadanía digital escolar
+\item Abaratamiento continuo de los modelos LLM
+\item Licencias institucionales (colegios, UGEL)
+\item Concursos de innovación social y \emph{hackathons}
+\end{itemize}\\ \hline
+\rowcolor{cdrojo!18}\textbf{Debilidades} & \textbf{Amenazas}\\ \hline
+\begin{itemize}[leftmargin=*]
+\item Sin panel para padres en la versión 1.0
+\item Cobertura de pruebas aún limitada
+\item Equipo a tiempo parcial
+\end{itemize} &
+\begin{itemize}[leftmargin=*]
+\item Dependencia de proveedores de IA y nube
+\item Recursos gratuitos de grandes empresas tecnológicas
+\item Regulación sobre IA y datos de menores
+\end{itemize}\\ \hline
+\end{tabular}
+\end{center}
+
+\subsection{Hoja de ruta de emprendimiento}
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Fase} & \textbf{Entregables} & \textbf{Horizonte}\\
+\midrule
+1. MVP (completada) & Simulación IA, quiz, onboarding, mascotas, logros, producción & Ene–feb 2026\\
+2. Monetización & Plan Pro, Gemini 2.5 Flash, panel para padres, pasarela de pagos & Meses 1–3\\
+3. Institucional & Dashboard docente, seguimiento de alumnos, licencias B2B, Moodle & Meses 4–8\\
+4. Escalado & Multiidioma, API pública, alianzas B2G, nuevos escenarios & Meses 9–18\\
+\bottomrule
+\end{tabularx}
+
+\section{Conclusión de viabilidad}
+\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Dictamen} & \textbf{Condición}\\
+\midrule
+Técnica & \si{} Viable & Mantener contingencia de proveedor LLM\\
+Operativa & \si{} Viable & 4 h/semana de operación para el MVP\\
+Legal / ética & \si{} Viable & No almacenar datos reales; consentimiento parental\\
+Económica & \si{} Viable (base) & Conversión $\geq 3\,\%$ o $\geq 4$ colegios en el año 1\\
+Emprendimiento & \si{} Viable & Validar disposición a pagar (H4, CD-02) antes de la fase 2\\
+\bottomrule
+\end{tabularx}
+\end{document}

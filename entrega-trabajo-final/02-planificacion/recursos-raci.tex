@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../comun}
+\input{\RutaComun/preambulo}
+
+\begin{document}
+\Portada{Plan de Recursos y Matriz RACI}{Organización del equipo, roles, recursos técnicos y responsabilidades}{CD-06}{1.1}{DH}{JC}{JC (Director)}
+
+\tableofcontents
+\newpage
+
+\section{Estructura organizativa}
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=cdazul,fill=cdceleste,rounded corners=3pt,align=center,font=\small,text width=3.6cm,minimum height=1.25cm},
+  top/.style={box,fill=cdazul,text=white},
+  ext/.style={box,fill=cdgris,draw=black!40,dashed}]
+\node[ext] (P) at (0,2.6) {\textbf{Patrocinador académico}\\ \footnotesize Silva Fernández, J. M.};
+\node[top] (JC) at (0,0.6) {\textbf{Director / Product Owner}\\ \footnotesize Chura Acabana, J. R.};
+\node[ext] (I) at (5.2,0.6) {\textbf{Interesados}\\ \footnotesize Padres, docentes, niños};
+\node[box] (DH) at (0,-1.5) {\textbf{Scrum Master / Frontend}\\ \footnotesize Huamani Ollachica, D. A.};
+\node[box] (MA) at (-5.2,-3.7) {\textbf{Backend / Arquitectura}\\ \footnotesize Alvarez Choque, M. Á.};
+\node[box] (EC) at (0,-3.7) {\textbf{IA, Riesgos y Cambios}\\ \footnotesize Cuno Salazar, E. J.};
+\node[box] (MR) at (5.2,-3.7) {\textbf{QA, DevOps y Costos}\\ \footnotesize Ramirez Ccahuana, M. E.};
+\node[draw=cdrojo,dashed,rounded corners,fit=(JC)(DH)(EC),inner sep=6pt,label={[font=\scriptsize\color{cdrojo}]left:CCB}] {};
+\draw[thick,cdazul] (P)--(JC); \draw[thick,cdazul,dashed] (JC)--(I); \draw[thick,cdazul] (JC)--(DH);
+\draw[thick,cdazul] (DH.south) -- ++(0,-0.55) -| (MA.north);
+\draw[thick,cdazul] (DH.south) -- (EC.north);
+\draw[thick,cdazul] (DH.south) -- ++(0,-0.55) -| (MR.north);
+\end{tikzpicture}
+\captionof{figure}{Organigrama del proyecto. El Comité de Control de Cambios (CCB) lo forman JC, DH y EC.}
+\end{center}
+
+\section{Roles, responsabilidades y competencias}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm} X p{3.6cm}@{}}
+\toprule
+\textbf{Integrante / rol} & \textbf{Responsabilidades de gestión y técnicas} & \textbf{Competencias}\\
+\midrule
+\textbf{\nJC}\newline Director del proyecto y Product Owner & Acta de constitución, caso de negocio, validación con usuarios, estudio de viabilidad; priorización del backlog; aprueba incrementos; acta de aceptación. Técnico: quiz RF-03 (US14), créditos por nivel (US17), audio del quiz (US21). & Negocio, comunicación con interesados, Django/Vue\\
+\textbf{\nDH}\newline Scrum Master y Líder de Frontend & Cronograma y plan de sprints, RACI, tablero, informes de avance plan vs. real, diapositivas. Técnico: perfil, onboarding UI, dashboard, modo historia, tienda, mascota 3D, UX (US02, US03, US09, US10, US12, US20). & Vue 3, TypeScript, three.js, facilitación Scrum\\
+\textbf{\nMA}\newline Líder de Backend y Arquitecto & Enunciado de alcance, EDT y backlog; arquitectura y modelo de datos; documentación técnica; coordinación del artículo. Técnico: autenticación JWT, progresión, logros, Swagger (US01, US04, US15, US19). & Django REST Framework, PostgreSQL, diseño de APIs\\
+\textbf{\nEC}\newline Responsable de IA, Riesgos y Cambios & Plan y matriz de riesgos, seguimiento de riesgos, registro de cambios (secretario del CCB), acciones correctivas. Técnico: servicio LLM, chat de simulación, detección de datos sensibles, límites de uso (US07, US08, US11, US16). & LLM y prompts, OpenRouter, seguridad, análisis de riesgos\\
+\textbf{\nMR}\newline Responsable de QA, DevOps y Costos & Presupuesto y línea base de costos, control de costos (EVM), pruebas, despliegue, informe de cierre. Técnico: mascotas y minijuegos (backend), despliegue y pruebas (US05, US06, US13, US18). & Testing, CI/CD, Railway/Vercel, costeo\\
+\bottomrule
+\end{tabularx}
+
+\section{Matriz RACI}
+Cada entregable tiene \textbf{un único responsable de aprobación (A)}; esta regla se valida automáticamente al generar la matriz. Las filas coinciden con los paquetes de la EDT (CD-04) y con las partidas del presupuesto (CD-07).
+
+\Tabla{raci}
+
+\section{Recursos humanos: asignación de horas}
+\subsection{Histograma de recursos planificado}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ybar stacked,bar width=18pt,width=0.9\textwidth,height=6cm,symbolic x coords={S0,S1,S2,S3,S4,S5,C},xtick=data,
+  ylabel={Horas planificadas},ymin=0,ymax=115,legend style={at={(0.5,1.02)},anchor=south,legend columns=5,font=\scriptsize},ymajorgrids,grid style={gray!25}]
+\addplot[fill=cdazul] coordinates {(S0,10) (S1,14) (S2,16) (S3,16) (S4,16) (S5,12) (C,12)};
+\addplot[fill=cdacento] coordinates {(S0,6) (S1,20) (S2,22) (S3,18) (S4,12) (S5,12) (C,6)};
+\addplot[fill=cdamarillo] coordinates {(S0,6) (S1,22) (S2,18) (S3,16) (S4,18) (S5,12) (C,4)};
+\addplot[fill=cdnaranja] coordinates {(S0,4) (S1,16) (S2,26) (S3,18) (S4,18) (S5,10) (C,4)};
+\addplot[fill=cdrojo!70] coordinates {(S0,4) (S1,18) (S2,18) (S3,22) (S4,16) (S5,14) (C,4)};
+\legend{JC,DH,MA,EC,MR}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Histograma de recursos: horas planificadas por integrante y sprint (96 h c/u; total \HorasPlan{} h)}
+\end{center}
+La carga se nivela para que nadie supere 26 h por sprint. El pico de EC en S2 corresponde a la integración del LLM (ruta crítica) y el de MR en S3, al despliegue.
+
+\section{Recursos técnicos}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm} X p{2.4cm} p{2.6cm}@{}}
+\toprule
+\textbf{Recurso} & \textbf{Uso} & \textbf{Costo} & \textbf{Responsable}\\
+\midrule
+GitHub (repositorio, PR, ramas) & Control de versiones, revisión de código, trazabilidad & Gratuito & DH\\
+Tablero Kanban/Scrum & Seguimiento de historias y tareas por sprint & Gratuito & DH\\
+Vercel & Hosting del frontend con CDN y despliegue automático & Gratuito & MR\\
+Railway & Backend Django + PostgreSQL administrado & USD 5/mes & MR\\
+OpenRouter & Acceso a modelos LLM (Seed 1.6 Flash, Gemini 2.5 Flash) & Pago por uso & EC\\
+Cloudinary & Almacenamiento y CDN de imágenes & Gratuito & MA\\
+VS Code, Postman, Swagger & Desarrollo y pruebas de API & Gratuito & Todos\\
+5 laptops personales & Estaciones de desarrollo & Depreciación & Todos\\
+\bottomrule
+\end{tabularx}
+
+\section{Plan de comunicaciones}
+\begin{tabularx}{\textwidth}{@{}p{3.3cm} X p{2.4cm} p{2.3cm}@{}}
+\toprule
+\textbf{Comunicación} & \textbf{Contenido} & \textbf{Frecuencia} & \textbf{Responsable}\\
+\midrule
+Daily asíncrono & Avance, bloqueos, tarjetas movidas & Diaria & DH\\
+Revisión de sprint & Demo del incremento al PO & Semanal & DH, JC\\
+Informe de avance & SPI, CPI, burndown, riesgos y cambios & Por sprint & DH\\
+Reporte al patrocinador & Estado de hitos, desviaciones y decisiones & Por hito & JC\\
+Comité de cambios & Evaluación y decisión de solicitudes & A demanda & EC\\
+\bottomrule
+\end{tabularx}
+\end{document}

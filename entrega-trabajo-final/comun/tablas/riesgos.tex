@@ -1,0 +1,20 @@
+% Archivo generado por comun/generar_datos.py — no editar a mano
+\begin{longtable}{@{}c >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{1.6cm} c c c c >{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{3.3cm} c@{}}
+\caption{Registro de riesgos — línea base (ordenado por exposición P$\times$I)}\label{tab:riesgos}\\
+\rowcolor{cdazul}\textcolor{white}{\textbf{ID}} & \textcolor{white}{\textbf{Riesgo}} & \textcolor{white}{\textbf{Categ.}} & \textcolor{white}{\textbf{P}} & \textcolor{white}{\textbf{I}} & \textcolor{white}{\textbf{P$\times$I}} & \textcolor{white}{\textbf{Nivel}} & \textcolor{white}{\textbf{Estrategia}} & \textcolor{white}{\textbf{Respuesta planificada}} & \textcolor{white}{\textbf{Dueño}}\\ \hline
+\endfirsthead
+\rowcolor{cdazul}\textcolor{white}{\textbf{ID}} & \textcolor{white}{\textbf{Riesgo}} & \textcolor{white}{\textbf{Categ.}} & \textcolor{white}{\textbf{P}} & \textcolor{white}{\textbf{I}} & \textcolor{white}{\textbf{P$\times$I}} & \textcolor{white}{\textbf{Nivel}} & \textcolor{white}{\textbf{Estrategia}} & \textcolor{white}{\textbf{Respuesta planificada}} & \textcolor{white}{\textbf{Dueño}}\\ \hline
+\endhead
+R01 & La latencia del LLM supera el timeout del entorno serverless y el chat no responde & Técnico & 4 & 4 & 16 & \cellcolor{cdrojo!55}Alto & Mitigar & Timeout controlado en backend (30 s), respuesta de contingencia, evaluar mover el servicio LLM a Railway & EC\\ \hline
+R03 & La IA genera contenido inapropiado para menores de 6–12 años & Ética/legal & 3 & 5 & 15 & \cellcolor{cdrojo!55}Alto & Mitigar & Prompts restringidos por escenario, filtro de patrones, revisión manual de los 6 escenarios & EC\\ \hline
+R02 & El costo de la API del LLM excede el presupuesto por uso intensivo de partidas & Costo & 3 & 4 & 12 & \cellcolor{cdamarillo!60}Medio & Mitigar & Proveedor agregador (OpenRouter), modelo económico por defecto, límite de mensajes por partida & EC\\ \hline
+R04 & Fallas de despliegue por dependencias y configuración (Pillow, CORS, CSRF, URLs) & Técnico & 4 & 3 & 12 & \cellcolor{cdamarillo!60}Medio & Mitigar & Checklist de despliegue, variables de entorno por ambiente, despliegue temprano en S3 & MR\\ \hline
+R05 & Baja disponibilidad del equipo por carga académica y periodo vacacional & Organiza\-cional & 3 & 4 & 12 & \cellcolor{cdamarillo!60}Medio & Aceptar (activo) & Reserva de contingencia, buffer en S5, re-planificación formal si SPI < 0.8 & JC\\ \hline
+R07 & Secretos o credenciales expuestos en el repositorio o documentación & Seguridad & 3 & 4 & 12 & \cellcolor{cdamarillo!60}Medio & Mitigar & Uso de .env, variables en Railway/Vercel, revisión de PR antes de merge & MR\\ \hline
+R09 & Baja adopción o interés de los niños en la plataforma & Negocio & 3 & 4 & 12 & \cellcolor{cdamarillo!60}Medio & Mitigar & Gamificación (mascotas, logros, tienda), audio y tour guiado, validación con usuarios & JC\\ \hline
+R11 & Crecimiento no controlado del alcance (scope creep) & Gestión & 4 & 3 & 12 & \cellcolor{cdamarillo!60}Medio & Mitigar & Comité de control de cambios (CCB), backlog priorizado MoSCoW & JC\\ \hline
+R12 & Cobertura de pruebas insuficiente que deja pasar defectos a producción & Calidad & 4 & 3 & 12 & \cellcolor{cdamarillo!60}Medio & Mitigar & Pruebas automatizadas de chat/LLM/quiz, pruebas manuales por escenario antes de release & MR\\ \hline
+R06 & Exposición de datos personales de menores (Ley N.° 29733) & Ética/legal & 2 & 5 & 10 & \cellcolor{cdamarillo!60}Medio & Evitar & Minimizar datos (alias, edad, país), HTTPS, JWT, no solicitar datos reales en la simulación & MA\\ \hline
+R08 & Contratos de API inconsistentes entre frontend y backend & Técnico & 3 & 3 & 9 & \cellcolor{cdamarillo!60}Medio & Mitigar & Swagger (drf-yasg) como contrato, DTOs tipados en TypeScript & MA\\ \hline
+R10 & Dependencia de proveedores externos (OpenRouter, Railway, Cloudinary) & Externo & 2 & 4 & 8 & \cellcolor{cdamarillo!60}Medio & Transferir / Mitigar & Configuración alternativa de despliegue (Render), abstracción del cliente LLM & MR\\ \hline
+\end{longtable}

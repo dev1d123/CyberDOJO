@@ -1,0 +1,17 @@
+% Archivo generado por comun/generar_datos.py — no editar a mano
+\begin{longtable}{@{}c c c >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{3.2cm} c c >{\raggedright\arraybackslash}p{1.8cm}@{}}
+\caption{Registro de decisiones y acciones correctivas/preventivas}\label{tab:acciones}\\
+\rowcolor{cdazul}\textcolor{white}{\textbf{ID}} & \textcolor{white}{\textbf{Fecha}} & \textcolor{white}{\textbf{Tipo}} & \textcolor{white}{\textbf{Desviación / disparador}} & \textcolor{white}{\textbf{Decisión / acción}} & \textcolor{white}{\textbf{Resp.}} & \textcolor{white}{\textbf{Cierre}} & \textcolor{white}{\textbf{Resultado}}\\ \hline
+\endfirsthead
+\rowcolor{cdazul}\textcolor{white}{\textbf{ID}} & \textcolor{white}{\textbf{Fecha}} & \textcolor{white}{\textbf{Tipo}} & \textcolor{white}{\textbf{Desviación / disparador}} & \textcolor{white}{\textbf{Decisión / acción}} & \textcolor{white}{\textbf{Resp.}} & \textcolor{white}{\textbf{Cierre}} & \textcolor{white}{\textbf{Resultado}}\\ \hline
+\endhead
+AC-01 & 11/01/2026 & Preventiva & SPI de S1 = 0.83: historias de integración (US02, US03) se arrastran a S2 & Reunión de re-priorización; integración front-back se planifica por par (frontend + backend) & DH & 12/01/2026 & SPI S2 = 1.11\\ \hline
+AC-02 & 20/01/2026 & Correctiva & Build fallido en Railway por Pillow y errores de CORS/HTTPS & Fijar versión de Pillow, configurar CORS/CSRF por ambiente, checklist de despliegue & MR & 20/01/2026 & Producción estable el mismo día\\ \hline
+AC-03 & 19/01/2026 & Correctiva & Campos de respuesta incorrectos en DTOs de mascotas/tienda & Alinear DTOs TypeScript con Swagger; revisión cruzada de contratos & MA & 19/01/2026 & 0 errores de mapeo posteriores\\ \hline
+AC-04 & 18/02/2026 & Correctiva & Lógica de vidas, puntaje y créditos inconsistente al terminar niveles & Refactor de la evaluación de fin de juego; créditos una sola vez por sesión & EC & 18/02/2026 & US11 y US17 aceptadas\\ \hline
+AC-05 & 09/02/2026 & Correctiva & Pausa de 19 días (S4–S5) con SPI acumulado 0.64 & CR-06: re-planificación en 3 sprints, aumento temporal de dedicación (aprox. 13 h/persona/semana) & JC & 09/02/2026 & SPI de recuperación = 1.00 (S6–S8)\\ \hline
+AC-06 & 24/02/2026 & Correctiva & URL base del API apuntaba a entorno local en producción & Configuración centralizada (api.config.ts) y variable VITE\_API\_BASE\_URL & MR & 24/02/2026 & Despliegue corregido\\ \hline
+AC-07 & 27/02/2026 & Correctiva & Conflicto entre lógica de ganar/perder y logros & Prueba de regresión del flujo de fin de partida & EC & 27/02/2026 & Release v1.0 sin defectos abiertos críticos\\ \hline
+AC-08 & 13/12/2026 & Correctiva & Credenciales de Cloudinary visibles en documentación del repositorio (R07) & Rotar claves, reemplazarlas por marcadores y revisar historial & MR & 15/12/2026 & Pendiente de verificación\\ \hline
+AC-09 & 24/01/2026 & Preventiva & Riesgo de scope creep por solicitudes de interesados (R11) & Toda nueva funcionalidad pasa por CCB con análisis de impacto & JC & 24/01/2026 & CR-09 diferido, CR-10 rechazado\\ \hline
+\end{longtable}

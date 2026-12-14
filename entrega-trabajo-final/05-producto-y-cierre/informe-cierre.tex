@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../comun}
+\input{\RutaComun/preambulo}
+
+\begin{document}
+\Portada{Informe de Cierre del Proyecto}{Cumplimiento de objetivos, plan vs. real final, trazabilidad y lecciones aprendidas}{CD-15}{1.0}{MR}{JC, DH}{Patrocinador académico}
+
+\tableofcontents
+\newpage
+
+\section{Resumen ejecutivo}
+El proyecto CyberDOJO entregó el \textbf{100\,\% del alcance} (\SPtotal{} SP en \NumHU{} historias, incluido el cambio CR-05) y dejó la plataforma en producción (\Demo). El costo real fue \ACtotal{} frente a un BAC de \BAC{} (CPI \CPIfinal, \DesvCosto), cubierto por la reserva de contingencia, sin usar la reserva de gestión. El release v1.0 se entregó con \DiasRetraso{} días de retraso respecto de la línea base, por una pausa del equipo (riesgo R05) que se gestionó con una re-planificación formal (CR-06).
+
+\section{Cumplimiento de objetivos}
+\begin{tabularx}{\textwidth}{@{}p{2cm} X p{3.3cm} c@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Meta (Acta CD-01)} & \textbf{Resultado} & \textbf{Estado}\\
+\midrule
+Alcance & 100\,\% de historias Must aceptadas (\SPbase{} SP) & 100\,\% (\SPtotal{} SP con CR-05) & \si\\
+Tiempo & Release al 08/02/2026; desviación $\leq 10$ días hábiles & 27/02/2026 (+\DiasRetraso{} días naturales, 15 hábiles) & \no\\
+Costo & CPI $\geq 0.90$; sin usar la reserva de gestión & CPI \CPIfinal; reserva de gestión intacta & \si\\
+Calidad & 0 defectos críticos abiertos; pruebas automatizadas & 0 abiertos al release; 3 suites de pruebas & \si\\
+Seguridad & Detección de datos sensibles; IA restringida & Activas; R03 sin incidentes & \si\\
+\bottomrule
+\end{tabularx}
+
+\section{Comparativa final plan vs. real}
+\begin{tabularx}{\textwidth}{@{}X r r r@{}}
+\toprule
+\textbf{Variable} & \textbf{Plan} & \textbf{Real} & \textbf{Desviación}\\
+\midrule
+Story points & \SPbase & \SPtotal & +8 (CR-05)\\
+Horas del equipo & \HorasPlan & \HorasReal & \DesvHoras\\
+Costo laboral & \CostoLabPlan & \CostoLabReal & \DesvLab\\
+Costo no laboral & \CostoNoLabPlan & \CostoNoLabReal & \DesvNoLab\\
+Costo total (BAC vs. AC) & \BAC & \ACtotal & \DesvCosto\\
+Fecha de release v1.0 & 08/02/2026 & 27/02/2026 & +\DiasRetraso{} días\\
+Hito H3 (MVP en producción) & 25/01/2026 & 20/01/2026 & $-$5 días\\
+Sprints & 6 + cierre & 9 + cierre & +3 (recuperación)\\
+SPI mínimo / final & 1.00 & \SPIsCinco{} / \SPIfinal & --\\
+CPI final & 1.00 & \CPIfinal & \DifCPI\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Interpretación:} los costos no laborales quedaron por debajo del plan (\DesvNoLab) y el gasto en efectivo fue de \EfectivoReal{} frente a \EfectivoPlan{} planificados, gracias a los planes gratuitos y al modelo LLM económico (CR-01). El sobrecosto viene de las horas (\DesvLab): retrabajo en US11, incidentes de despliegue y la mayor dedicación de la recuperación.
+
+\subsection{Horas por integrante}
+\begin{center}\Tabla{horas}\end{center}
+
+\section{Matriz de trazabilidad}
+Cada historia del alcance se traza hasta el pull request que la integró, el código que la implementa, su fecha de integración, su aceptación (CD-14) y su cierre.
+
+\Tabla{trazabilidad}
+
+\section{Estado final de riesgos y cambios}
+\begin{itemize}
+  \item \textbf{Riesgos:} \NumRiesgos{} identificados, \NumRiesgosMat{} materializados, todos con respuesta. Exposición: \ExpIni{} $\rightarrow$ \ExpRes{} ($-$\RedExp). Pasan a operación como riesgos residuales R03 (contenido de IA), R06 (datos de menores), R07 (credenciales, AC-08 pendiente de verificación) y R09 (adopción).
+  \item \textbf{Cambios:} \NumCambios{} solicitudes, \NumCambiosAprob{} aprobadas, 1 diferida (CR-09) y 1 rechazada (CR-10). Todas las líneas base están actualizadas.
+\end{itemize}
+
+\section{Lecciones aprendidas}
+\begin{tabularx}{\textwidth}{@{}p{2.5cm} X X@{}}
+\toprule
+\textbf{Área} & \textbf{Qué pasó} & \textbf{Recomendación para futuros proyectos}\\
+\midrule
+Cronograma & La pausa de 19 días no estaba en un calendario de disponibilidad & Planificar con un calendario de ausencias y un buffer explícito; activar el CCB automáticamente cuando SPI $< 0.80$\\
+Medición & El SPI vuelve a 1.00 al terminar aunque haya retraso & Reportar también la desviación en días o usar \emph{earned schedule}\\
+Estimación & Las historias de integración se subestimaron en S1 & Estimar la integración como historia propia y trabajar en pareja frontend + backend\\
+Calidad & Defectos en la lógica de vidas y logros causaron retrabajo & Pruebas automatizadas del flujo ganar/perder desde el sprint en que se crea la historia\\
+Despliegue & Desplegar en S3 hizo que los fallos fueran incidentes de un día & Desplegar en producción desde los primeros sprints\\
+Proveedores & Cambiar de LLM y de hosting temprano ahorró costo y bloqueos & Prueba de concepto de proveedores en S0--S1\\
+Seguridad & Aparecieron credenciales en la documentación & Usar un escáner de secretos en los pull requests; nunca copiar el \texttt{.env} en documentos\\
+Alcance & El CCB evitó 34 SP fuera de capacidad & Mantener el backlog de la fase 2 separado del alcance comprometido\\
+Equipo & Los roles de gestión distribuidos dieron responsables claros & Asignar a cada integrante un entregable de gestión además del técnico\\
+\bottomrule
+\end{tabularx}
+
+\section{Transferencia y estado final}
+\begin{itemize}
+  \item \textbf{Producto:} en producción (Vercel + Railway), con despliegue de contingencia en Render (\texttt{render.yaml}).
+  \item \textbf{Código:} \Repo{} (licencia MIT), rama \texttt{main} estable.
+  \item \textbf{Documentación:} README, INTEGRATION\_DOCS, Swagger y CD-13.
+  \item \textbf{Pendientes de cierre:} AC-08 (rotar credenciales) y completar los resultados de validación de campo (CD-02).
+  \item \textbf{Archivo del proyecto:} esta carpeta \texttt{entrega-trabajo-final/}, con las fuentes LaTeX, hojas de cálculo y el generador de datos.
+\end{itemize}
+
+\section{Aprobación del cierre}
+\vspace{0.8cm}
+\begin{center}
+\Firma{\nJC}{Director del proyecto}\hfill
+\Firma{\nMR}{Responsable del informe}\hfill
+\Firma{Silva Fernández, J. M.}{Patrocinador académico}
+\end{center}
+\end{document}

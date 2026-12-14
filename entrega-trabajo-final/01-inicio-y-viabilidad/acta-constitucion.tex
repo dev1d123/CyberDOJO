@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../comun}
+\input{\RutaComun/preambulo}
+
+\begin{document}
+\Portada{Acta de Constitución del Proyecto}{Project Charter y Caso de Negocio}{CD-01}{2.0}{JC}{DH, MA}{Docente / Patrocinador}
+
+\tableofcontents
+\newpage
+
+\section*{Control de versiones}
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+\toprule
+\textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción del cambio}\\
+\midrule
+1.0 & 06/01/2026 & JC & Versión inicial aprobada en el kick-off (hito H1).\\
+1.1 & 19/01/2026 & JC & Se incorpora CR-05 (audio, TTS y tour guiado) al alcance.\\
+1.2 & 09/02/2026 & JC, DH & Se actualiza el hito de release v1.0 al 27/02/2026 (CR-06).\\
+2.0 & 14/12/2026 & JC & Versión final para el cierre académico del proyecto.\\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Información general del proyecto}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{4.3cm} X@{}}
+\toprule
+Nombre del proyecto & \ProyectoLargo\\
+Código & CD-2026\\
+Patrocinador académico & \Docente{} — Curso \Curso, EPIS-UNSA\\
+Director del proyecto & \nJC{} (Product Owner)\\
+Scrum Master & \nDH\\
+Equipo & \nMA, \nEC, \nMR\\
+Fecha de inicio & 01/01/2026 (kick-off y acta: 06/01/2026)\\
+Fecha de fin & Release v1.0: 08/02/2026 (línea base) $\rightarrow$ 27/02/2026 (re-planificado, CR-06); cierre académico: 15/12/2026\\
+Enfoque de gestión & Híbrido: planificación predictiva según PMBOK (acta, línea base de alcance, cronograma, costos y riesgos) y ejecución ágil con Scrum en sprints de una semana\\
+Presupuesto total & \PresupuestoTotal{} (incluye reservas de contingencia y de gestión)\\
+Repositorio & \Repo\\
+Producto en producción & \Demo\\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Caso de negocio}
+\subsection{Definición del problema}
+Los niños de 6 a 12 años usan cada vez más videojuegos en línea, mensajería y redes sociales, muchas veces sin supervisión continua. En esos espacios están expuestos a técnicas de \textbf{ingeniería social}: \emph{phishing}, suplantación de identidad, pretextos falsos, \emph{grooming} y solicitudes de datos personales (teléfono, dirección, contraseñas). UNICEF estima que uno de cada tres usuarios de Internet en el mundo es menor de 18 años \cite{unicef2017}, y la clasificación de riesgos en línea de Livingstone y Stoilova \cite{livingstone2021} ubica los riesgos de \emph{contacto} y \emph{conducta} entre los de mayor daño potencial.
+
+El problema identificado tiene tres componentes:
+\begin{enumerate}
+  \item \textbf{Aprendizaje pasivo.} Los recursos disponibles (charlas, folletos, videos) son expositivos. El niño \emph{sabe} la regla (“no compartas tus datos”), pero no la \emph{practica} frente a un interlocutor persuasivo.
+  \item \textbf{Falta de un entorno seguro para equivocarse.} Practicar con amenazas reales es inaceptable. No existen simuladores conversacionales en español adaptados a la edad que permitan fallar sin consecuencias.
+  \item \textbf{Escasa visibilidad para adultos.} Padres y docentes no tienen un indicador sencillo del nivel de riesgo de cada niño.
+\end{enumerate}
+
+\subsection{Necesidad real y usuarios objetivo}
+\begin{tabularx}{\textwidth}{@{}p{3.2cm} X X@{}}
+\toprule
+\textbf{Segmento} & \textbf{Necesidad} & \textbf{Cómo la atiende CyberDOJO}\\
+\midrule
+Niños de 6 a 9 años (usuario final) & Aprender reglas básicas jugando, con lenguaje simple y refuerzo visual & Mascota virtual, quizzes por segmento de edad, retroalimentación inmediata, audio y TTS\\
+Niños de 10 a 12 años (usuario final) & Practicar contra engaños realistas en chats y juegos & Simulación con antagonista de IA en 6 escenarios de dificultad creciente\\
+Padres y madres (comprador / influenciador) & Saber si su hijo está preparado y contar con una herramienta confiable & Onboarding con nivel de riesgo, progreso, logros y modelo freemium/Pro\\
+Docentes de primaria (usuario institucional) & Material didáctico interactivo sobre ciudadanía digital & Escenarios temáticos alineados a sesiones de clase; licencia B2B (fase 3)\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Evidencia de validación}
+La necesidad y los usuarios se validan en tres frentes. Los instrumentos, protocolos y la tabulación están en la carpeta \texttt{validacion-usuarios/} (documento CD-02):
+\begin{enumerate}
+  \item \textbf{Encuesta a padres y docentes} (12 ítems Likert + preguntas abiertas) sobre la percepción del riesgo, el uso actual de herramientas y la disposición a usar o pagar.
+  \item \textbf{Entrevistas semiestructuradas a docentes} de primaria sobre cómo enseñan hoy seguridad digital y qué les falta.
+  \item \textbf{Prueba de concepto con usuarios} (\emph{proof of concept}): el MVP desplegado en producción permite observar sesiones de juego reales con consentimiento informado de los padres y asentimiento del niño.
+\end{enumerate}
+La \textbf{validación técnica de la propuesta} está demostrada: el producto funciona en producción con 6 escenarios de ingeniería social, detección de datos sensibles por expresiones regulares y por IA, y un sistema de progresión completo.
+
+\subsection{Propuesta de valor}
+\begin{nota}[Propuesta de valor]
+\textbf{Para} niños de 6 a 12 años y sus familias y docentes, \textbf{que} necesitan aprender a reconocer y resistir engaños digitales, \textbf{CyberDOJO es} una plataforma web gamificada \textbf{que} les permite \emph{practicar} conversaciones contra un antagonista simulado por IA en un entorno 100\,\% seguro. \textbf{A diferencia de} los cursos y juegos educativos de contenido fijo, CyberDOJO adapta el diálogo en tiempo real, detecta cuándo el niño revela datos sensibles y convierte el error en aprendizaje con vidas, puntos y una mascota que lo acompaña.
+\end{nota}
+
+\begin{tabularx}{\textwidth}{@{}p{3.3cm} X X X@{}}
+\toprule
+\textbf{Criterio} & \textbf{Charlas / material impreso} & \textbf{Juegos educativos de contenido fijo} & \textbf{CyberDOJO}\\
+\midrule
+Tipo de aprendizaje & Pasivo & Interactivo con guion fijo & Práctica conversacional adaptativa (IA)\\
+Realismo del ataque & Bajo & Medio & Alto: el antagonista insiste y cambia de estrategia\\
+Idioma y contexto & Variable & Mayormente inglés & Español, contexto latinoamericano\\
+Medición del riesgo & No & Puntaje del juego & Nivel de riesgo inicial + desempeño por escenario\\
+Motivación & Baja & Media & Alta: mascota, tienda, logros, islas\\
+Costo para la familia & Gratuito & Gratuito o pago & Freemium: gratuito (20 partidas/mes) y Pro USD 4.99/mes\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Beneficios esperados}
+\begin{tabularx}{\textwidth}{@{}p{3cm} X p{4.2cm}@{}}
+\toprule
+\textbf{Tipo} & \textbf{Beneficio} & \textbf{Indicador / meta}\\
+\midrule
+Cuantitativo & Mejorar la capacidad de resistir engaños & Tasa de partidas ganadas sin revelar datos: $\geq 60\,\%$ al tercer intento por escenario\\
+Cuantitativo & Costo operativo bajo y escalable & Costo LLM por usuario gratuito $\leq$ USD 0.08/mes; 1\,000 usuarios gratuitos < USD 80/mes\\
+Cuantitativo & Sostenibilidad del emprendimiento & Margen bruto del plan Pro $\geq 80\,\%$; VAN > 0 a 3 años (ver CD-03)\\
+Cuantitativo & Entrega a tiempo y en costo & SPI y CPI $\geq 0.90$ al cierre\\
+Cualitativo & Conciencia de riesgos digitales en familias & Percepción de utilidad de padres/docentes $\geq 4/5$\\
+Cualitativo & Aprendizaje del equipo en gestión híbrida & Lecciones aprendidas documentadas y artículo académico\\
+Cualitativo & Impacto social & Contenido alineado a protección de la niñez en entornos digitales\\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Objetivos del proyecto}
+\subsection{Objetivo general}
+Desarrollar y desplegar, entre enero y febrero de 2026, una plataforma web gamificada (MVP) que permita a niños de 6 a 12 años practicar la detección y resistencia a ataques de ingeniería social mediante simulaciones conversacionales con IA, gestionando el proyecto con un enfoque híbrido PMBOK–Scrum.
+
+\subsection{Objetivos específicos (SMART)}
+\begin{tabularx}{\textwidth}{@{}p{2cm} X p{4.6cm}@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Objetivo} & \textbf{Criterio de éxito}\\
+\midrule
+Alcance & Entregar las \SPbase{} story points del backlog base (20 historias) con sus criterios de aceptación & 100\,\% de historias “Must” aceptadas por el PO\\
+Tiempo & Publicar el release v1.0 al 08/02/2026 & Desviación $\leq 10$ días hábiles; SPI final $\geq 0.90$\\
+Costo & Ejecutar el proyecto dentro de la línea base de costos (\LineaBase) & CPI final $\geq 0.90$; no usar la reserva de gestión\\
+Calidad & Producto funcional y reproducible en producción & 0 defectos críticos abiertos; pruebas automatizadas de chat, LLM y quiz\\
+Seguridad & Proteger a los menores durante la simulación & Detección de datos sensibles activa; IA restringida por escenario\\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Requisitos de alto nivel}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+\textbf{ID} & \textbf{Requisito}\\
+\midrule
+RF-01 & Registro, autenticación (JWT) y perfil de usuario con avatar, país y preferencias.\\
+RF-02 & Simulación de ingeniería social con antagonista de IA en 6 escenarios (islas) con vidas, intentos y resultado.\\
+RF-03 & Quiz educativo por segmento de edad y categoría de riesgo, con pistas y retroalimentación.\\
+RF-04 & Onboarding con cuestionario inicial que estima el nivel de riesgo del niño.\\
+RF-05 & Progresión: XP, niveles, cybercreds, tienda de cosméticos y mascotas virtuales.\\
+RF-06 & Logros con desbloqueo automático y reclamo de recompensas.\\
+RF-07 & Minijuegos de refuerzo (tipo \emph{swipe}).\\
+RNF-01 & Seguridad: HTTPS, JWT (1 h / 7 d), CORS restringido, detección de datos sensibles.\\
+RNF-02 & Costo: límite de 10 mensajes y 3 intentos por partida; modelo LLM económico por defecto.\\
+RNF-03 & Usabilidad: interfaz infantil, tipografía legible, audio configurable, tutorial guiado.\\
+RNF-04 & Disponibilidad: despliegue en la nube (Vercel + Railway) con documentación de API (Swagger).\\
+\bottomrule
+\end{tabularx}
+
+% =====================================================================
+\section{Alcance de alto nivel}
+\textbf{Incluye:} frontend SPA (Vue 3 + TypeScript), API REST (Django REST Framework) con 7 módulos (usuarios, simulación, quiz, onboarding, progresión, mascotas, minijuegos), integración con LLM vía OpenRouter, base de datos PostgreSQL, despliegue en producción, documentación técnica y de usuario y los documentos de gestión del curso.
+
+\textbf{Excluye:} aplicación móvil nativa, panel para padres y docentes (diferido a la fase 2, CR-09), pasarela de pagos (CR-10), integración con LMS (Moodle), soporte multilenguaje y modelos de IA propios.
+
+\section{Entregables principales e hitos}
+\begin{tabularx}{\textwidth}{@{}l X l l@{}}
+\toprule
+\textbf{Hito} & \textbf{Descripción} & \textbf{Fecha plan} & \textbf{Fecha real}\\
+\midrule
+H1 & Acta de constitución aprobada y repositorio creado & 06/01/2026 & 06/01/2026\\
+H2 & Simulación con IA funcional (modo historia + chat) & 18/01/2026 & 17/01/2026\\
+H3 & MVP desplegado en producción & 25/01/2026 & 20/01/2026\\
+H4 & Release v1.0 (quiz, logros, límites, pruebas, documentación) & 08/02/2026 & 27/02/2026\\
+H5 & Cierre del proyecto, artículo y sustentación & 15/12/2026 & 15/12/2026\\
+\bottomrule
+\end{tabularx}
+
+\section{Resumen de presupuesto}
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\toprule
+Costo laboral (\HorasPlan{} h $\times$ \Tarifa) & \CostoLabPlan\\
+Costos no laborales (infraestructura, IA, equipos, servicios) & \CostoNoLabPlan\\
+\textbf{Presupuesto hasta la conclusión (BAC)} & \textbf{\BAC}\\
+Reserva de contingencia (10\,\%) & \ReservaCont\\
+\textbf{Línea base de costos} & \textbf{\LineaBase}\\
+Reserva de gestión (5\,\%) & \ReservaGest\\
+\textbf{Presupuesto total autorizado} & \textbf{\PresupuestoTotal}\\
+\bottomrule
+\end{tabularx}
+
+\section{Riesgos de alto nivel}
+\begin{itemize}
+  \item Latencia o indisponibilidad del servicio de IA (R01) y costo de la API (R02).
+  \item Contenido inapropiado generado por la IA para menores (R03) y protección de datos personales según la Ley N.° 29733 (R06).
+  \item Disponibilidad del equipo por carga académica (R05).
+  \item Fallas de despliegue y dependencia de proveedores en la nube (R04, R10).
+\end{itemize}
+El detalle está en el Plan de Gestión de Riesgos (CD-08).
+
+\section{Supuestos y restricciones}
+\textbf{Supuestos:} los integrantes dedican en promedio 16 h por semana; los planes gratuitos de Vercel y Cloudinary bastan para el MVP; OpenRouter mantiene precios estables; los padres autorizan las pruebas con niños.
+
+\textbf{Restricciones:} presupuesto académico limitado (sin pagos a terceros salvo infraestructura mínima); release antes del inicio del semestre; equipo de 5 integrantes; no se almacenan datos personales reales de menores.
+
+% =====================================================================
+\section{Registro de interesados}
+\begin{tabularx}{\textwidth}{@{}p{3.1cm} p{2.2cm} X c c p{2.4cm}@{}}
+\toprule
+\textbf{Interesado} & \textbf{Rol} & \textbf{Expectativa} & \textbf{Poder} & \textbf{Interés} & \textbf{Estrategia}\\
+\midrule
+Docente del curso & Patrocinador académico & Gestión rigurosa con evidencias PMBOK & Alto & Alto & Gestionar de cerca\\
+Equipo de proyecto (5) & Ejecutores & Aprendizaje, nota, producto funcional & Medio & Alto & Mantener informado\\
+Niños 6–12 años & Usuarios finales & Juego divertido y seguro & Bajo & Alto & Mantener informado (pruebas)\\
+Padres y madres & Compradores & Seguridad y utilidad educativa & Alto & Medio & Mantener satisfecho\\
+Docentes de primaria & Usuarios institucionales & Material didáctico alineado al currículo & Medio & Medio & Consultar\\
+Instituciones educativas & Clientes B2B (fase 3) & Licencias y reportes & Alto & Bajo & Mantener satisfecho\\
+Proveedores cloud e IA & Proveedores & Uso conforme a términos & Medio & Bajo & Monitorear\\
+\bottomrule
+\end{tabularx}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \fill[cdceleste] (0,0) rectangle (4,3); \fill[cdgris] (4,0) rectangle (8,3);
+  \fill[cdamarillo!25] (0,3) rectangle (4,6); \fill[cdrojo!18] (4,3) rectangle (8,6);
+  \draw[thick,cdazul] (0,0) rectangle (8,6); \draw[cdazul] (4,0)--(4,6) (0,3)--(8,3);
+  \node[font=\scriptsize\bfseries] at (2,5.7) {Mantener satisfecho};
+  \node[font=\scriptsize\bfseries] at (6,5.7) {Gestionar de cerca};
+  \node[font=\scriptsize\bfseries] at (2,2.7) {Monitorear};
+  \node[font=\scriptsize\bfseries] at (6,2.7) {Mantener informado};
+  \node[draw,fill=white,rounded corners,font=\scriptsize] at (6.6,4.7) {Docente};
+  \node[draw,fill=white,rounded corners,font=\scriptsize] at (2.6,4.4) {Padres};
+  \node[draw,fill=white,rounded corners,font=\scriptsize] at (1.6,3.7) {Instituciones};
+  \node[draw,fill=white,rounded corners,font=\scriptsize] at (5.3,3.8) {Docentes prim.};
+  \node[draw,fill=white,rounded corners,font=\scriptsize] at (6.6,1.8) {Equipo};
+  \node[draw,fill=white,rounded corners,font=\scriptsize] at (5.4,0.8) {Niños 6--12};
+  \node[draw,fill=white,rounded corners,font=\scriptsize] at (1.8,1.2) {Proveedores};
+  \node[below] at (4,-0.1) {\small Interés $\rightarrow$};
+  \node[rotate=90,above] at (-0.1,3) {\small Poder $\rightarrow$};
+\end{tikzpicture}
+\captionof{figure}{Matriz poder/interés de los interesados}
+\end{center}
+
+% =====================================================================
+\section{Enfoque de gestión y justificación}
+Se adopta un \textbf{enfoque híbrido}, coherente con los principios del PMBOK 7.ª edición \cite{pmbok7} y la Guía Práctica de Ágil \cite{agileguide}:
+\begin{itemize}
+  \item \textbf{Predictivo (PMBOK)} para lo que el curso y el patrocinador necesitan controlar: acta, línea base de alcance (EDT), cronograma con hitos, presupuesto con reservas, registro de riesgos, control integrado de cambios (CCB), aceptación y cierre.
+  \item \textbf{Ágil (Scrum \cite{scrumguide})} para construir el producto: requisitos con incertidumbre alta (comportamiento de la IA, motivación infantil), entregas incrementales semanales, revisión con el PO al cierre de cada sprint.
+  \item \textbf{Puente entre ambos:} las historias del backlog se trazan a paquetes de la EDT; el avance se mide con story points convertidos a valor ganado (EVM) para obtener SPI y CPI comparables con el plan.
+\end{itemize}
+
+\section{Autoridad del director del proyecto}
+El director (\nJC) puede priorizar el backlog, aprobar cambios de hasta 8 SP o S/ 800 usando la reserva de contingencia y reasignar tareas dentro del equipo. Los cambios mayores, el uso de la reserva de gestión y las modificaciones de hitos se elevan al Comité de Control de Cambios (JC, DH, EC) y se informan al patrocinador.
+
+\section{Criterios de éxito y aprobación}
+El proyecto será exitoso si se cumplen los objetivos SMART de la sección 3, el producto es aceptado por el PO según el Acta de Aceptación (CD-14) y el patrocinador aprueba el informe de cierre (CD-15).
+
+\vspace{1.2cm}
+\begin{center}
+\Firma{\nJC}{Director del proyecto}\hfill
+\Firma{\nDH}{Scrum Master}\hfill
+\Firma{Silva Fernández, J. M.}{Patrocinador académico}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{pmbok7} Project Management Institute. (2021). \emph{A Guide to the Project Management Body of Knowledge (PMBOK Guide)} (7th ed.). PMI.
+\bibitem{agileguide} Project Management Institute \& Agile Alliance. (2017). \emph{Agile Practice Guide}. PMI.
+\bibitem{scrumguide} Schwaber, K., \& Sutherland, J. (2020). \emph{The Scrum Guide}. Scrum.org.
+\bibitem{unicef2017} UNICEF. (2017). \emph{The State of the World's Children 2017: Children in a Digital World}. UNICEF.
+\bibitem{livingstone2021} Livingstone, S., \& Stoilova, M. (2021). \emph{The 4Cs: Classifying Online Risk to Children}. CO:RE Short Report Series. Leibniz-Institut für Medienforschung.
+\end{thebibliography}
+\end{document}

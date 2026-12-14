@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../../comun}
+\input{\RutaComun/preambulo}
+
+\begin{document}
+\Portada{Validación de Necesidad y Usuarios}{Plan, instrumentos, protocolo ético y registro de evidencias}{CD-02}{1.2}{JC}{DH, EC}{Docente / Patrocinador}
+
+\tableofcontents
+\newpage
+
+\section{Objetivo de la validación}
+Comprobar con evidencia de campo que (a) el problema de exposición de niños de 6 a 12 años a la ingeniería social es percibido como relevante por padres y docentes, (b) los segmentos de usuario definidos en el Acta (CD-01) son correctos y (c) la propuesta de valor (práctica conversacional gamificada con IA) es comprendida, usable y deseable.
+
+\section{Hipótesis a validar y criterios de aceptación}
+\begin{tabularx}{\textwidth}{@{}l X X p{2.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Hipótesis} & \textbf{Criterio de validación} & \textbf{Instrumento}\\
+\midrule
+H1 & Los padres consideran que sus hijos están expuestos a engaños en juegos y chats & $\geq 70\,\%$ responde 4 o 5 en P1–P3 & Encuesta (A)\\
+H2 & Los recursos actuales son insuficientes porque no permiten practicar & $\geq 60\,\%$ responde 4 o 5 en P5 & Encuesta (A), entrevista (B)\\
+H3 & Una simulación con IA en entorno seguro es percibida como útil & Promedio $\geq 4.0$ en P7–P9 & Encuesta (A)\\
+H4 & Existe disposición a usar la versión gratuita y una parte a pagar el plan Pro & $\geq 50\,\%$ usaría; $\geq 15\,\%$ pagaría $\leq$ USD 5/mes & Encuesta (A)\\
+H5 & Los docentes integrarían la herramienta en sesiones de ciudadanía digital & $\geq 3$ de 5 docentes entrevistados & Entrevista (B)\\
+H6 & Los niños completan una partida sin ayuda y la disfrutan & $\geq 70\,\%$ completa la tarea; agrado $\geq 4/5$ & Prueba de usabilidad (C)\\
+H7 & La simulación enseña: el niño identifica el engaño en el segundo intento & $\geq 60\,\%$ gana la segunda partida del mismo escenario & Prueba de usabilidad (C)\\
+\bottomrule
+\end{tabularx}
+
+\section{Diseño de la validación}
+\begin{tabularx}{\textwidth}{@{}p{3.1cm} X p{2.3cm} p{2.1cm}@{}}
+\toprule
+\textbf{Método} & \textbf{Población y muestra} & \textbf{Responsable} & \textbf{Ventana}\\
+\midrule
+(A) Encuesta en línea (Google Forms) & Padres/madres y docentes de Arequipa; muestra por conveniencia, meta $n \geq 30$ & JC (diseño), MR (tabulación) & S1 (07–11/01)\\
+(B) Entrevista semiestructurada & 5 docentes de primaria (tutores o de computación) & JC, MA & S1–S2\\
+(C) Prueba de usabilidad moderada con el MVP & 10–15 niños de 6 a 12 años, con consentimiento del padre/madre y asentimiento del niño & DH (facilitador), EC (observador) & S3 y S8\\
+(D) Prueba de concepto técnica & 6 escenarios en producción, pruebas de ganar/perder y detección de datos sensibles & EC, MR & S2–S3\\
+\bottomrule
+\end{tabularx}
+
+\section{Instrumento A — Encuesta a padres, madres y docentes}
+\textit{Escala: 1 = Totalmente en desacuerdo … 5 = Totalmente de acuerdo.}
+
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+  \item Mi hijo/a (o mis estudiantes) usa juegos en línea, chats o redes sociales al menos tres veces por semana.
+  \item Creo que un desconocido podría pedirle datos personales a mi hijo/a por medio de un juego o un chat.
+  \item Me preocupa que mi hijo/a comparta su teléfono, dirección o contraseñas sin darse cuenta del riesgo.
+  \item Mi hijo/a sabe reconocer cuándo alguien en Internet intenta engañarlo.
+  \item Las charlas, videos o folletos actuales no bastan para que el niño \emph{practique} cómo responder.
+  \item Hablo con frecuencia con mi hijo/a sobre seguridad en Internet.
+  \item Una aplicación donde el niño practique con un “personaje engañoso” simulado, sin riesgo real, sería útil.
+  \item Me sentiría tranquilo/a si la aplicación no guarda datos personales reales del niño.
+  \item Me gustaría recibir un indicador del nivel de riesgo y del avance de mi hijo/a.
+  \item Mi hijo/a usaría una aplicación con mascota virtual, puntos y logros.
+  \item Usaría gratuitamente una aplicación de este tipo.
+  \item Pagaría hasta USD 5 al mes por una versión sin límites de partidas.
+\end{enumerate}
+\textbf{Abiertas:} (a) ¿Qué situación de riesgo en Internet ha vivido o le preocupa más? (b) ¿Qué herramienta usa hoy para enseñar seguridad digital? (c) ¿Qué le haría confiar en una aplicación educativa para su hijo/a?
+
+\section{Instrumento B — Guía de entrevista a docentes}
+\begin{enumerate}
+  \item ¿Cómo aborda hoy la seguridad digital con sus estudiantes? ¿En qué curso o sesión?
+  \item ¿Qué casos de riesgo (engaños, acoso, solicitudes de datos) han reportado sus estudiantes o familias?
+  \item ¿Qué materiales usa y qué limitaciones encuentra en ellos?
+  \item Tras ver una demostración de CyberDOJO: ¿qué escenario le parece más útil? ¿Cuál falta?
+  \item ¿Lo usaría en clase? ¿Cuánto tiempo y con qué frecuencia?
+  \item ¿Qué información necesitaría ver del avance de cada estudiante?
+  \item ¿Quién decide en su institución la adopción de una herramienta así y bajo qué condiciones?
+\end{enumerate}
+
+\section{Instrumento C — Protocolo de prueba de usabilidad con niños}
+\subsection{Procedimiento (20 minutos por niño)}
+\begin{enumerate}
+  \item Bienvenida y asentimiento verbal del niño; el padre/madre firma el consentimiento informado (anexo).
+  \item Uso de una \textbf{cuenta de prueba} creada por el equipo (alias, sin datos reales).
+  \item Tarea 1: completar el onboarding. Tarea 2: entrar al modo historia y jugar la isla 1 (“Ingeniería social”). Tarea 3: responder un quiz de su segmento de edad.
+  \item Si pierde la isla 1, se ofrece un segundo intento (mide H7).
+  \item Cierre: escala de caritas (1–5) y tres preguntas: ¿qué te gustó?, ¿qué fue difícil?, ¿qué harías si un desconocido te pide tu teléfono?
+\end{enumerate}
+\subsection{Métricas registradas}
+Tarea completada (sí/no), tiempo, errores de navegación, si reveló algún dato, si ganó la partida, agrado (1–5) y observaciones. La plantilla está en \texttt{tabulacion-validacion.xlsx}, hoja “Prueba de usabilidad”.
+
+\section{Consideraciones éticas y legales}
+\begin{itemize}
+  \item Participación voluntaria con \textbf{consentimiento informado} del padre, madre o tutor y \textbf{asentimiento} del niño; puede retirarse en cualquier momento.
+  \item No se recolectan nombres, fotografías ni datos de contacto de los niños; se usan alias y cuentas de prueba (Ley N.° 29733, Ley de Protección de Datos Personales).
+  \item Las sesiones se realizan con presencia del adulto responsable. El contenido de la IA está restringido a los 6 escenarios revisados por el equipo (riesgo R03).
+  \item Los resultados se reportan solo de forma agregada.
+\end{itemize}
+
+\section{Evidencia técnica ya obtenida (prueba de concepto)}
+\begin{tabularx}{\textwidth}{@{}X c X@{}}
+\toprule
+\textbf{Verificación} & \textbf{Resultado} & \textbf{Evidencia}\\
+\midrule
+6 escenarios de ingeniería social operativos en producción & \si & Modo historia en \Demo\\
+Ganar resistiendo 3 intentos sin revelar datos & \si & Flujo \texttt{/api/simulation/chat/}, \texttt{outcome = won}\\
+Perder al revelar un dato sensible (regex + análisis de IA) & \si & \texttt{is\_dangerous = true}, descuento de vidas\\
+Límite de 10 mensajes de usuario y 3 intentos por partida & \si & \texttt{MAX\_USER\_MESSAGES}, \texttt{MAX\_ATTEMPTS} en \texttt{views.py}\\
+Quiz por segmento de edad con pistas y retroalimentación & \si & Módulo \texttt{apps/quiz}\\
+Costo LLM por usuario gratuito $\leq$ USD 0.08/mes & \si & Unit economics (CD-03): USD 0.077\\
+\bottomrule
+\end{tabularx}
+
+\section{Registro de resultados de campo}
+\begin{alerta}[Completar con datos reales]
+Esta sección se llena \textbf{solo} con las respuestas efectivamente recolectadas. Se exportan desde Google Forms a \texttt{tabulacion-validacion.xlsx}; las fórmulas de la fila “Promedio” calculan los indicadores. Adjuntar en esta carpeta: export CSV del formulario, consentimientos firmados (escaneados, sin datos del niño) y notas de entrevista.
+\end{alerta}
+
+\begin{tabularx}{\textwidth}{@{}l X c c c@{}}
+\toprule
+\textbf{ID} & \textbf{Indicador} & \textbf{Meta} & \textbf{Resultado} & \textbf{¿Valida?}\\
+\midrule
+H1 & \% de padres con 4–5 en P1–P3 & $\geq 70\,\%$ & \rule{1.4cm}{0.4pt} & \rule{0.8cm}{0.4pt}\\
+H2 & \% con 4–5 en P5 & $\geq 60\,\%$ & \rule{1.4cm}{0.4pt} & \rule{0.8cm}{0.4pt}\\
+H3 & Promedio P7–P9 & $\geq 4.0$ & \rule{1.4cm}{0.4pt} & \rule{0.8cm}{0.4pt}\\
+H4 & \% que usaría (P11) / pagaría (P12) & 50\,\% / 15\,\% & \rule{1.4cm}{0.4pt} & \rule{0.8cm}{0.4pt}\\
+H5 & Docentes que lo usarían en clase & $\geq 3/5$ & \rule{1.4cm}{0.4pt} & \rule{0.8cm}{0.4pt}\\
+H6 & \% de niños que completan la tarea / agrado & 70\,\% / 4.0 & \rule{1.4cm}{0.4pt} & \rule{0.8cm}{0.4pt}\\
+H7 & \% que gana el segundo intento & $\geq 60\,\%$ & \rule{1.4cm}{0.4pt} & \rule{0.8cm}{0.4pt}\\
+\bottomrule
+\end{tabularx}
+
+\newpage
+\section*{Anexo — Consentimiento informado (padre, madre o tutor)}
+Yo, \rule{7cm}{0.4pt}, con DNI \rule{3cm}{0.4pt}, autorizo la participación de mi menor hijo/a en la prueba de usabilidad de la plataforma educativa \textbf{CyberDOJO}, desarrollada por estudiantes de la Escuela Profesional de Ingeniería de Sistemas de la UNSA en el curso \Curso.
+
+Declaro que se me informó que: (1) la prueba dura unos 20 minutos y se realiza en mi presencia; (2) se usará una cuenta de prueba sin datos reales de mi hijo/a; (3) no se tomarán fotografías ni grabaciones del rostro o la voz; (4) los resultados se usarán de forma agregada y con fines académicos; (5) puedo retirar a mi hijo/a en cualquier momento sin consecuencia alguna.
+
+\vspace{1.5cm}
+\begin{center}
+\Firma{Firma del padre/madre/tutor}{Fecha: \rule{2.5cm}{0.4pt}}\hfill
+\Firma{Facilitador del equipo}{CyberDOJO}\hfill
+\Firma{Asentimiento verbal del niño}{\si{} sí \quad \no{} no}
+\end{center}
+\end{document}

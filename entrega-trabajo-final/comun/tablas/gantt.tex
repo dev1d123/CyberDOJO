@@ -1,0 +1,45 @@
+% Archivo generado por comun/generar_datos.py — no editar a mano
+\begin{ganttchart}[hgrid style/.style={draw=black!8},vgrid={*6{draw=none},*1{draw=black!12}},
+ time slot format=isodate, x unit=0.36cm, y unit chart=0.46cm, y unit title=0.55cm,
+ title/.style={fill=cdazul,draw=white}, title label font=\scriptsize\color{white}\bfseries,
+ bar label font=\scriptsize, group label font=\scriptsize\bfseries, milestone label font=\scriptsize\bfseries\color{cdazul},
+ group/.append style={fill=cdazul}, group height=.25, group peaks height=.15,
+ milestone/.append style={fill=cdacento,draw=cdacento!60!black}, milestone height=.55,
+ link/.style={->,thick,cdrojo!70},today=2026-02-08, today rule/.style={draw=cdrojo,dashed,thick}, today label={\tiny\color{cdrojo} fin línea base}, today label node/.append style={anchor=north west}
+]{2026-01-01}{2026-02-28}
+\gantttitle{Enero 2026}{31} \gantttitle{Febrero 2026}{28} \\
+\gantttitle{S0}{6} \gantttitle{S1}{5} \gantttitle{S2}{7} \gantttitle{S3}{7} \gantttitle{S4}{7} \gantttitle{S5}{7} \gantttitle{S6*}{7} \gantttitle{S7*}{7} \gantttitle{S8*}{5} \gantttitle{}{1} \\
+\ganttgroup{Inicio y planificación (S0)}{2026-01-01}{2026-01-06} \\
+\ganttbar[bar/.append style={fill=cdazul!35}]{G01--G09 Acta, alcance, plan}{2026-01-01}{2026-01-06} \\
+\ganttmilestone{H1 Acta aprobada}{2026-01-06} \\
+\ganttgroup{S1 Base}{2026-01-07}{2026-01-11} \\
+\ganttbar[bar/.append style={fill=cdrojo!25,draw=black!40},bar top shift=.08,bar height=.42]{US01 (RC) }{2026-01-07}{2026-01-11}\ganttbar[bar/.append style={fill=cdrojo!85,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-07}{2026-01-10} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US02 }{2026-01-07}{2026-01-11}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-07}{2026-01-14} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US03 }{2026-01-07}{2026-01-11}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-07}{2026-01-12} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US04 }{2026-01-07}{2026-01-11}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-07}{2026-01-11} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US05 }{2026-01-07}{2026-01-11}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-07}{2026-01-11} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US06 }{2026-01-07}{2026-01-11}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-07}{2026-01-11} \\
+\ganttgroup{S2 Simulación IA}{2026-01-12}{2026-01-18} \\
+\ganttbar[bar/.append style={fill=cdrojo!25,draw=black!40},bar top shift=.08,bar height=.42]{US07 (RC) }{2026-01-12}{2026-01-18}\ganttbar[bar/.append style={fill=cdrojo!85,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-12}{2026-01-13} \\
+\ganttbar[bar/.append style={fill=cdrojo!25,draw=black!40},bar top shift=.08,bar height=.42]{US08 (RC) }{2026-01-12}{2026-01-18}\ganttbar[bar/.append style={fill=cdrojo!85,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-12}{2026-01-17} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US09 }{2026-01-12}{2026-01-18}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-12}{2026-01-17} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US10 }{2026-01-12}{2026-01-18}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-12}{2026-01-16} \\
+\ganttbar[bar/.append style={fill=cdrojo!25,draw=black!40},bar top shift=.08,bar height=.42]{US11 (RC) }{2026-01-12}{2026-01-18}\ganttbar[bar/.append style={fill=cdrojo!85,draw=none},bar top shift=.55,bar height=.3]{}{2026-02-16}{2026-02-18} \\
+\ganttmilestone{H2 Simulación IA (plan)}{2026-01-18} \\
+\ganttgroup{S3 3D, despliegue y quiz}{2026-01-19}{2026-01-25} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US12 }{2026-01-19}{2026-01-25}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-19}{2026-01-19} \\
+\ganttbar[bar/.append style={fill=cdrojo!25,draw=black!40},bar top shift=.08,bar height=.42]{US13 (RC) }{2026-01-19}{2026-01-25}\ganttbar[bar/.append style={fill=cdrojo!85,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-19}{2026-01-20} \\
+\ganttbar[bar/.append style={fill=cdrojo!25,draw=black!40},bar top shift=.08,bar height=.42]{US14 (RC) }{2026-01-19}{2026-01-25}\ganttbar[bar/.append style={fill=cdrojo!85,draw=none},bar top shift=.55,bar height=.3]{}{2026-02-09}{2026-02-13} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US21 }{2026-01-19}{2026-01-25}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-01-19}{2026-01-20} \\
+\ganttmilestone{H3 MVP desplegado (plan)}{2026-01-25}\ganttmilestone[milestone/.append style={fill=cdnaranja}]{}{2026-01-20} \\
+\ganttgroup{S4 Logros y costos}{2026-01-26}{2026-02-01} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US15 }{2026-01-26}{2026-02-01}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-02-16}{2026-02-22} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US16 }{2026-01-26}{2026-02-01}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-02-23}{2026-02-23} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US17 }{2026-01-26}{2026-02-01}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-02-16}{2026-02-18} \\
+\ganttgroup{S5 Pruebas y release}{2026-02-02}{2026-02-08} \\
+\ganttbar[bar/.append style={fill=cdrojo!25,draw=black!40},bar top shift=.08,bar height=.42]{US18 (RC) }{2026-02-02}{2026-02-08}\ganttbar[bar/.append style={fill=cdrojo!85,draw=none},bar top shift=.55,bar height=.3]{}{2026-02-23}{2026-02-25} \\
+\ganttbar[bar/.append style={fill=cdrojo!25,draw=black!40},bar top shift=.08,bar height=.42]{US19 (RC) }{2026-02-02}{2026-02-08}\ganttbar[bar/.append style={fill=cdrojo!85,draw=none},bar top shift=.55,bar height=.3]{}{2026-02-23}{2026-02-27} \\
+\ganttbar[bar/.append style={fill=cdazul!25,draw=black!40},bar top shift=.08,bar height=.42]{US20 }{2026-02-02}{2026-02-08}\ganttbar[bar/.append style={fill=cdacento,draw=none},bar top shift=.55,bar height=.3]{}{2026-02-23}{2026-02-25} \\
+\ganttmilestone{H4 Release v1.0 (plan / real)}{2026-02-08}\ganttmilestone[milestone/.append style={fill=cdnaranja}]{}{2026-02-27} \\
+\ganttbar[bar/.append style={fill=cdamarillo!60}]{Seguimiento y control (G10--G14)}{2026-01-07}{2026-02-27}
+\end{ganttchart}

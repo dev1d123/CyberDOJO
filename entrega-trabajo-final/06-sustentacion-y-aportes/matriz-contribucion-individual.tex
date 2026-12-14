@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../comun}
+\input{\RutaComun/preambulo}
+
+\newcommand{\Ficha}[9]{%
+\begin{tcolorbox}[colback=white,colframe=cdazul,title={\large #1 \hfill #2},fonttitle=\bfseries,arc=2pt,breakable]
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.6cm} X@{}}
+Rol & #3\\
+Gestión que lideró & #4\\
+Producto (historias) & #5\\
+Decisiones y control & #6\\
+Horas plan / real & #7\\
+Resultado verificable & #8\\
+Evidencias & #9\\
+\end{tabularx}
+\end{tcolorbox}}
+
+\begin{document}
+\Portada{Matriz de Contribución Individual}{Aporte trazable de cada integrante a la planificación, la ejecución y el control}{CD-18}{1.0}{DH}{JC}{Equipo completo}
+
+\tableofcontents
+\newpage
+
+\section{Criterios}
+Cada integrante tiene \textbf{al menos un entregable de gestión} del que es responsable (R en la RACI, CD-06) y \textbf{un conjunto de historias de producto} asignadas en el tablero (CD-09). La contribución se verifica con: (1) la autoría de los documentos de gestión (campo “Elaborado por” de cada portada); (2) las tarjetas cerradas en el tablero; (3) las decisiones registradas a su nombre en los registros de cambios y acciones (CD-11, CD-12); (4) las horas registradas.
+
+\section{Resumen cuantitativo}
+\begin{center}
+\adjustbox{max width=\textwidth}{\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+\textbf{Integrante} & \textbf{Docs. gestión} & \textbf{HU} & \textbf{SP} & \textbf{Tarjetas} & \textbf{Horas reales} & \textbf{\% horas}\\
+\midrule
+Chura Acabana, J. R. (JC) & 4 & 3 & 26 & 8 & \HrealJC & 20.8\,\%\\
+Huamani Ollachica, D. A. (DH) & 5 & 6 & 42 & 11 & \HrealDH & 22.3\,\%\\
+Alvarez Choque, M. Á. (MA) & 3 & 4 & 26 & 7 & \HrealMA & 19.2\,\%\\
+Cuno Salazar, E. J. (EC) & 3 & 4 & 34 & 7 & \HrealEC & 19.4\,\%\\
+Ramirez Ccahuana, M. E. (MR) & 2 & 4 & 26 & 7 & \HrealMR & 18.5\,\%\\
+\midrule
+\textbf{Total} & 17 & 21 & \SPtotal & 40 & \HorasReal & 100\,\%\\
+\bottomrule
+\end{tabular}}
+\end{center}
+La diferencia máxima de horas entre integrantes es de 20 h (4\,\% del total): la carga quedó equilibrada.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xbar,bar width=9pt,width=0.8\textwidth,height=5.5cm,symbolic y coords={MR,EC,MA,DH,JC},ytick=data,xmin=0,xmax=140,
+  xlabel={Horas},legend style={at={(0.98,0.02)},anchor=south east,font=\scriptsize},nodes near coords,nodes near coords style={font=\tiny},xmajorgrids,grid style={gray!25}]
+\addplot[fill=cdazul!40] coordinates {(96,MR) (96,EC) (96,MA) (96,DH) (96,JC)};
+\addplot[fill=cdacento] coordinates {(\HrealMR,MR) (\HrealEC,EC) (\HrealMA,MA) (\HrealDH,DH) (\HrealJC,JC)};
+\legend{Plan,Real}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Horas planificadas vs. reales por integrante}
+\end{center}
+
+\section{Fichas individuales}
+
+\Ficha{\nJC}{JC}
+{Director del proyecto y Product Owner}
+{CD-01 Acta de constitución y caso de negocio; CD-02 Validación de usuarios; CD-03 Estudio de viabilidad (con MR); CD-14 Acta de aceptación. Preside el CCB.}
+{US14 Quiz RF-03 (13 SP), US17 Créditos por nivel (5 SP), US21 Audio y TTS (8 SP, CR-05). Total: 26 SP.}
+{Solicitó CR-05 (alcance de audio) y CR-09 (diferido); aprobó CR-06; ejecutó AC-05 (re-planificación) y AC-09 (protección del alcance).}
+{\HplanJC{} / \HrealJC{} h}
+{Línea base aprobada el 06/01; VAN del escenario base = S/~46\,787; quiz RF-03 en producción; recuperación del proyecto con 57/57 SP en S6*--S8*.}
+{Portadas de CD-01, 02, 03 y 14; tarjetas G01--G04 y G16; registros CR-05, CR-06 y CR-09; ramas \texttt{quizz} (PR \#24--\#26).}
+
+\Ficha{\nDH}{DH}
+{Scrum Master y Líder de Frontend}
+{CD-05 Cronograma; CD-06 Recursos y RACI; CD-09 Tablero; CD-10 Informes de avance; CD-17--19 Sustentación.}
+{US02 Perfil, US03 Onboarding, US09 Dashboard y modo historia, US10 Tienda y retos, US12 Mascota 3D, US20 UX y tutorial. Total: 42 SP.}
+{Facilitó todas las ceremonias; detectó la desviación de S1 y propuso AC-01 (trabajo en pareja), que llevó el SPI de \SPIsUno{} a \SPIsDos; solicitó CR-06.}
+{\HplanDH{} / \HrealDH{} h}
+{Tablero actualizado en los 10 cortes; 10 informes de avance con SPI/CPI; hito H2 cumplido un día antes.}
+{Portadas de CD-05, 06, 09, 10 y 17--19; tarjetas G06, G07, G10, G11 y G19; ramas \texttt{front-*} (PR \#2, \#4, \#10, \#11, \#13, \#15, \#27, \#28, \#32).}
+
+\Ficha{\nMA}{MA}
+{Líder de Backend y Arquitecto de software}
+{CD-04 Alcance, EDT y backlog; CD-13 Documentación técnica y de usuario; CD-16 Propuesta de artículo (coordinador).}
+{US01 Autenticación JWT, US04 Progresión, US15 Logros, US19 Documentación y Swagger. Total: 26 SP.}
+{Solicitó CR-02 (eliminar \texttt{slang\_engine}) y CR-03 (unificar la tienda); ejecutó AC-03 (alinear DTOs con Swagger); dueño de R06 y R08.}
+{\HplanMA{} / \HrealMA{} h}
+{EDT de 32 paquetes que cumple la regla del 100\,\%; API documentada en \texttt{/swagger/}; artículo IEEE con 12 referencias.}
+{Portadas de CD-04, 13 y 16; tarjetas G05, G15 y G18; ramas \texttt{back-auth}, \texttt{back-userProgression}, \texttt{global-achievements} (PR \#1, \#3, \#9, \#30, \#33).}
+
+\Ficha{\nEC}{EC}
+{Responsable de IA, Riesgos y Cambios (secretario del CCB)}
+{CD-08 Plan de riesgos; CD-11 Registro de cambios; CD-12 Seguimiento de riesgos y acciones correctivas.}
+{US07 Servicio LLM, US08 Chat de simulación, US11 Datos sensibles y vidas, US16 Límites de uso. Total: 34 SP.}
+{Solicitó CR-01 (OpenRouter) y CR-07 (límites); ejecutó AC-04 y AC-07 (lógica de fin de juego); dueño de R01, R02 y R03.}
+{\HplanEC{} / \HrealEC{} h}
+{Exposición al riesgo reducida de \ExpIni{} a \ExpRes{} (\RedExp); costo LLM de USD 0.077 por usuario gratuito al mes; 10 cambios evaluados en menos de un día cada uno.}
+{Portadas de CD-08, 11 y 12; tarjetas G09, G12 y G13; registros CR-01, CR-07, AC-04 y AC-07; ramas \texttt{autenticacionGlobal}, \texttt{integration}, \texttt{back-fixStoryMode}, \texttt{feature/stoyModeLimits} (PR \#12, \#14, \#29, \#31).}
+
+\Ficha{\nMR}{MR}
+{Responsable de QA, DevOps y Costos}
+{CD-07 Presupuesto y línea base de costos; control EVM (CPI); CD-15 Informe de cierre.}
+{US05 Mascotas (backend), US06 Minijuegos, US13 Despliegue en producción, US18 Pruebas automatizadas. Total: 26 SP.}
+{Solicitó CR-04 (Railway + Vercel), CR-08 (Render) y CR-10 (rechazado); ejecutó AC-02, AC-06 y AC-08; dueño de R04, R07, R10 y R12.}
+{\HplanMR{} / \HrealMR{} h}
+{MVP en producción el 20/01 (5 días antes de H3); CPI final \CPIfinal{} con la reserva de gestión intacta; 3 suites de pruebas.}
+{Portadas de CD-07 y 15; \texttt{presupuesto.xlsx}; tarjetas G08, G14 y G17; ramas \texttt{back-petsFeedback}, \texttt{back-minigames}, \texttt{fix-bugDeploy}, \texttt{front-fixRouting} (PR \#7, \#8, \#17, \#18).}
+
+\section{Declaración del equipo}
+Los integrantes declaran que esta matriz refleja la distribución real de responsabilidades y aportes del proyecto.
+
+\vspace{0.8cm}
+\begin{center}
+\Firma{\nJC}{JC}\hfill\Firma{\nDH}{DH}\hfill\Firma{\nMA}{MA}\\[0.5cm]
+\Firma{\nEC}{EC}\hfill\Firma{\nMR}{MR}
+\end{center}
+\end{document}

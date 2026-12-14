@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../../comun}
+\input{\RutaComun/preambulo}
+
+\begin{document}
+\Portada{Tablero de Seguimiento}{Configuración Scrum/Kanban, estados por sprint y trazabilidad con el repositorio}{CD-09}{1.0}{DH}{JC}{JC (Director)}
+
+\tableofcontents
+\newpage
+
+\section{Configuración del tablero}
+El tablero organiza las \NumHU{} historias de usuario del backlog y las 19 tareas de gestión (G01--G19). Cada tarjeta lleva un responsable, los story points, el sprint, el paquete de la EDT y una etiqueta (\texttt{producto} o \texttt{gestion}).
+
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+\textbf{Columna} & \textbf{Regla de entrada} & \textbf{Límite WIP}\\
+\midrule
+Backlog & Historia que cumple la DoR (CD-04), sin sprint asignado & --\\
+Por hacer & Comprometida en el sprint planning & --\\
+En progreso & Rama \texttt{feature/*} creada; responsable trabajando & 2 por integrante\\
+En revisión & Pull request abierto hacia \texttt{main} & 4 en total\\
+Hecho & PR integrado, desplegado y aceptado por el PO (DoD) & --\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Flujo de trabajo con Git:} una rama por funcionalidad (\texttt{back-*}, \texttt{front-*}, \texttt{feature/*}, \texttt{fix-*}) y un pull request revisado para integrarla. Cada tarjeta enlaza su PR. Así, el estado del tablero se puede verificar contra el historial del repositorio.
+
+\textbf{Archivo del tablero:} \texttt{tablero-cyberdojo.csv} (en esta carpeta) contiene todas las tarjetas con sus campos y se importa en GitHub Projects, Trello o Jira. La versión editable del backlog está en \texttt{02-planificacion/product-backlog.xlsx}.
+
+\section{Tarjetas por responsable}
+\Tabla{tarjetas_resp}
+
+\section{Estado del tablero al cierre de cada sprint}
+Cada vista muestra en qué columna estaba cada tarjeta en la fecha de corte (ID y responsable). Se aprecia el flujo normal en S1--S3, el estancamiento de S4--S5 y la recuperación en S6*--S8*.
+
+\Tabla{tablero_snapshots}
+
+\section{Evidencia en el repositorio: pull requests integrados}
+Los 33 pull requests integrados en \texttt{main} (\Repo) se trazan a las historias del tablero. La numeración salta el \#23, que no se integró.
+
+\begin{center}
+\adjustbox{max width=\textwidth}{\Tabla{prs}}
+\end{center}
+
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\toprule
+\textbf{Métrica del repositorio} & \textbf{Valor}\\
+\midrule
+Commits en todas las ramas & 302\\
+Pull requests integrados & 33\\
+Ramas de funcionalidad (además de main) & 26\\
+Periodo con actividad & 06/01/2026 -- 27/02/2026 y 13/12/2026\\
+Días sin actividad (pausa R05) & 21/01 -- 09/02/2026\\
+\bottomrule
+\end{tabularx}
+
+\section{Uso del tablero en el control}
+\begin{itemize}
+  \item \textbf{Daily asíncrono:} cada integrante mueve sus tarjetas y reporta impedimentos.
+  \item \textbf{Cierre de sprint:} el Scrum Master toma el corte del tablero y calcula los SP terminados, que alimentan el burndown y el EVM (CD-10).
+  \item \textbf{Señal de alerta:} una tarjeta en “En progreso” por más de 7 días se revisa en la retrospectiva. Así se detectaron US11 (S2) y US14 (S3).
+\end{itemize}
+\end{document}

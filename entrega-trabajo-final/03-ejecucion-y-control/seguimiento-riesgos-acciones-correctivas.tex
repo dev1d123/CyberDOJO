@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../comun}
+\input{\RutaComun/preambulo}
+
+\begin{document}
+\Portada{Seguimiento de Riesgos y Acciones Correctivas}{Actualización del registro durante la ejecución y bitácora de decisiones}{CD-12}{1.1}{EC}{MR, DH}{JC (Director)}
+
+\tableofcontents
+\newpage
+
+\section{Resumen del seguimiento}
+\begin{clave}[Indicadores de gestión de riesgos]
+\textbf{\NumRiesgos{} riesgos} identificados \quad|\quad \textbf{\NumRiesgosMat{} materializados} (R01, R04, R05, R07, R08, R12), todos con respuesta ejecutada \quad|\quad \textbf{exposición total: \ExpIni{} $\rightarrow$ \ExpRes} (reducción de \RedExp) \quad|\quad \textbf{\NumAcciones{} acciones} correctivas y preventivas registradas.
+\end{clave}
+
+Los riesgos se revisaron al cierre de cada sprint (CD-10). En cada revisión se recalculó la probabilidad y el impacto, se marcó si el riesgo se había materializado y se registró la acción tomada.
+
+\section{Registro de riesgos actualizado}
+\Tabla{riesgos_seguimiento}
+
+\section{Evolución de la exposición}
+\begin{center}
+\begin{minipage}{0.48\textwidth}\centering\adjustbox{max width=\linewidth}{\Tabla{matriz_calor}}\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}\centering\adjustbox{max width=\linewidth}{\Tabla{matriz_calor_residual}}\end{minipage}
+\captionof{figure}{Mapa de calor inicial (izquierda) y residual al cierre (derecha)}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=8pt,width=0.95\textwidth,height=5.5cm,symbolic x coords={R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12},xtick=data,
+  ylabel={P$\times$I},ymin=0,ymax=20,legend pos=north east,ymajorgrids,grid style={gray!25},x tick label style={font=\scriptsize}]
+\addplot[fill=cdrojo!65] coordinates {(R01,16) (R02,12) (R03,15) (R04,12) (R05,12) (R06,10) (R07,12) (R08,9) (R09,12) (R10,8) (R11,12) (R12,12)};
+\addplot[fill=cdacento] coordinates {(R01,6) (R02,3) (R03,10) (R04,4) (R05,6) (R06,5) (R07,8) (R08,2) (R09,8) (R10,3) (R11,4) (R12,6)};
+\legend{Exposición inicial,Exposición residual}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Exposición inicial vs. residual por riesgo}
+\end{center}
+
+\section{Riesgos materializados: análisis}
+\begin{tabularx}{\textwidth}{@{}l X X l@{}}
+\toprule
+\textbf{Riesgo} & \textbf{Qué ocurrió} & \textbf{Impacto real} & \textbf{Acción}\\
+\midrule
+R01 Latencia LLM & 504 Gateway Timeout con Gemini 2.5 en Vercel serverless & Chat sin respuesta en pruebas & Timeout + modelo rápido por defecto\\
+R04 Despliegue & Pillow, CORS y HTTPS (20/01); URL local en producción (24/02) & $<$1 día cada vez & AC-02, AC-06\\
+R05 Disponibilidad & Pausa del 21/01 al 09/02 & +\DiasRetraso{} días en H4; SPI mínimo \SPIsCinco & AC-05, CR-06\\
+R07 Secretos & Claves de Cloudinary en un documento versionado & Exposición potencial de la cuenta de media & AC-08 (rotación)\\
+R08 Contratos API & DTOs con nombres de campo incorrectos & Errores en tienda y mascotas & AC-03\\
+R12 Pruebas & Defectos de vidas, créditos y logros en ganar/perder & Retrabajo de US11 (8 SP) & AC-04, AC-07\\
+\bottomrule
+\end{tabularx}
+
+\section{Registro de decisiones y acciones correctivas/preventivas}
+\Tabla{acciones}
+
+\section{Efectividad de las acciones}
+\begin{itemize}
+  \item \textbf{AC-01} (trabajo en pareja en integraciones): el SPI pasó de \SPIsUno{} en S1 a \SPIsDos{} en S2.
+  \item \textbf{AC-05 / CR-06} (re-planificación): los sprints S6*--S8* cumplieron el 100\,\% de lo comprometido (57/57 SP) y se entregó todo el alcance.
+  \item \textbf{AC-02, AC-06} (checklist de despliegue): los incidentes de producción se resolvieron el mismo día, sin afectar ningún hito.
+  \item \textbf{Pendiente:} AC-08 (rotación de credenciales) debe verificarse antes de cerrar el proyecto.
+\end{itemize}
+\end{document}

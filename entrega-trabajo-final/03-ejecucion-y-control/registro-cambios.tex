@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../comun}
+\input{\RutaComun/preambulo}
+
+\begin{document}
+\Portada{Registro de Control de Cambios}{Procedimiento de control integrado de cambios y bitácora de solicitudes}{CD-11}{1.1}{EC}{DH}{JC (Director)}
+
+\tableofcontents
+\newpage
+
+\section{Procedimiento de control integrado de cambios}
+\begin{center}
+\adjustbox{max width=\textwidth}{\begin{tikzpicture}[node distance=0.45cm,
+  p/.style={draw=cdazul,fill=cdceleste,rounded corners=2pt,font=\scriptsize,align=center,text width=2.3cm,minimum height=1.1cm},
+  d/.style={draw=cdazul,fill=cdamarillo!30,diamond,aspect=1.8,font=\scriptsize,align=center,inner sep=1pt},
+  a/.style={-{Stealth},thick,cdazul}]
+\node[p] (1) {1. Solicitud de cambio (cualquier integrante)};
+\node[p,right=of 1] (2) {2. Registro y ID (EC)};
+\node[p,right=of 2] (3) {3. Análisis de impacto: alcance, tiempo, costo, riesgos};
+\node[d,right=of 3] (4) {4. CCB\\decide};
+\node[p,above right=0.15cm and 0.6cm of 4] (5) {5a. Actualizar línea base, backlog y plan};
+\node[p,below right=0.15cm and 0.6cm of 4] (6) {5b. Diferir o rechazar e informar};
+\node[p,right=2.9cm of 4] (7) {6. Comunicar y verificar en la revisión};
+\draw[a] (1)--(2); \draw[a] (2)--(3); \draw[a] (3)--(4);
+\draw[a] (4) |- node[pos=0.75,above,font=\tiny]{Aprobado} (5);
+\draw[a] (4) |- node[pos=0.75,below,font=\tiny]{No} (6);
+\draw[a] (5) -| (7); \draw[a] (6) -| (7);
+\end{tikzpicture}}
+\captionof{figure}{Flujo del control integrado de cambios}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Comité de Control de Cambios (CCB):} \nJC{} (preside), \nDH{} y \nEC{} (secretario).
+  \item \textbf{Umbral de autoridad:} el director aprueba solo cambios de hasta 8 SP o S/~800 que se financien con la reserva de contingencia. Los cambios de hitos o el uso de la reserva de gestión requieren al CCB y se informan al patrocinador.
+  \item \textbf{Línea base afectada:} se versiona el documento correspondiente (alcance CD-04, cronograma CD-05, costos CD-07) y se anota en su control de versiones.
+\end{itemize}
+
+\section{Bitácora de solicitudes de cambio}
+\begin{landscape}
+\Tabla{cambios}
+\end{landscape}
+
+\section{Resumen e impacto acumulado}
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\toprule
+\textbf{Indicador} & \textbf{Valor}\\
+\midrule
+Solicitudes registradas & \NumCambios\\
+Aprobadas / diferidas / rechazadas & \NumCambiosAprob{} / 1 / 1\\
+Variación neta de alcance aprobada & +8 SP (CR-05); $-$3 SP (CR-02)\\
+Variación de cronograma aprobada & +\DiasRetraso{} días en H4 (CR-06)\\
+Costo financiado con reserva de contingencia & \CostoCRcinco{} (CR-05)\\
+Tiempo medio de decisión & $\leq 1$ día\\
+\bottomrule
+\end{tabularx}
+
+\section{Lecciones del control de cambios}
+\begin{enumerate}
+  \item Los cambios técnicos tempranos (CR-01, CR-04) evitaron sobrecostos mayores: cambiar de proveedor en S2 costó menos que hacerlo después del release.
+  \item El CCB protegió el alcance académico: el panel para padres (CR-09) y los pagos (CR-10) hubieran sumado 34 SP, más del doble de la capacidad que quedaba.
+  \item La re-planificación (CR-06) se formalizó tarde. Con el umbral de SPI $< 0.80$ se debió activar al cierre de S4, no de S5.
+\end{enumerate}
+\end{document}

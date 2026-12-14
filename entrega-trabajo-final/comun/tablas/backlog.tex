@@ -1,0 +1,30 @@
+% Archivo generado por comun/generar_datos.py — no editar a mano
+\begin{longtable}{@{}p{0.8cm}p{4.3cm}c c c c c p{4.0cm}@{}}
+\caption{Product backlog priorizado (línea base + CR-05)}\label{tab:backlog}\\
+\rowcolor{cdazul}\textcolor{white}{\textbf{ID}} & \textcolor{white}{\textbf{Historia de usuario}} & \textcolor{white}{\textbf{SP}} & \textcolor{white}{\textbf{Prior.}} & \textcolor{white}{\textbf{Sprint}} & \textcolor{white}{\textbf{Resp.}} & \textcolor{white}{\textbf{EDT}} & \textcolor{white}{\textbf{Criterio de aceptación}}\\ \hline
+\endfirsthead
+\rowcolor{cdazul}\textcolor{white}{\textbf{ID}} & \textcolor{white}{\textbf{Historia de usuario}} & \textcolor{white}{\textbf{SP}} & \textcolor{white}{\textbf{Prior.}} & \textcolor{white}{\textbf{Sprint}} & \textcolor{white}{\textbf{Resp.}} & \textcolor{white}{\textbf{EDT}} & \textcolor{white}{\textbf{Criterio de aceptación}}\\ \hline
+\endhead
+US01 & Como niño quiero registrarme e iniciar sesión de forma segura para guardar mi progreso & 8 & Must & S1 & MA & 1.3.1 & Registro/login con JWT (acceso 1 h, refresco 7 d); contraseñas con hash; 401 ante token inválido \\ \hline
+US02 & Como usuario quiero editar mi perfil (avatar, país, preferencias) para personalizar la experiencia & 5 & Should & S1 & DH & 1.4.1 & Perfil editable con avatar en Cloudinary y lista de países; cambios persisten en backend \\ \hline
+US03 & Como padre/docente quiero un cuestionario inicial que estime el nivel de riesgo del niño & 8 & Must & S1 & DH & 1.3.2 & Preguntas cerradas y abiertas; cálculo de nivel de riesgo por pesos; asignación de mascota inicial \\ \hline
+US04 & Como jugador quiero ganar XP, niveles y cybercreds para sentir avance & 5 & Must & S1 & MA & 1.3.3 & Modelos de nivel, XP, transacciones de créditos; API REST documentada \\ \hline
+US05 & Como jugador quiero tener una mascota virtual que me acompañe & 5 & Should & S1 & MR & 1.3.3 & Modelos Pet, PetState y UserPet; imágenes en Cloudinary \\ \hline
+US06 & Como jugador quiero minijuegos cortos (swipe) para reforzar conceptos & 5 & Could & S1 & MR & 1.3.4 & Modelos y endpoints de minijuego, sesiones y respuestas \\ \hline
+US07 & Como sistema necesito un servicio LLM que interprete al antagonista de cada escenario & 8 & Must & S2 & EC & 1.5.1 & Servicio LLM con prompt por escenario, timeout controlado y respuesta JSON {reply, analysis} \\ \hline
+US08 & Como niño quiero chatear con un antagonista simulado y practicar cómo resistir & 13 & Must & S2 & EC & 1.5.2 & Inicio, chat y reanudación de sesión; historial persistido; 3 intentos del antagonista \\ \hline
+US09 & Como niño quiero un dashboard y un mapa de 6 islas (modo historia) para elegir escenarios & 8 & Must & S2 & DH & 1.4.3 & 6 islas enlazadas a escenarios reales; navegación protegida por autenticación \\ \hline
+US10 & Como jugador quiero una tienda y una sección de retos para usar mis créditos & 8 & Should & S2 & DH & 1.4.5 & Compra descuenta cybercreds; inventario y equipamiento persistidos \\ \hline
+US11 & Como sistema debo detectar datos sensibles (regex + IA) y descontar vidas & 8 & Must & S2 & EC & 1.5.3 & Patrones sensibles (teléfono, correo, contraseña, dirección); 3 vidas; resultado ganado/perdido correcto \\ \hline
+US12 & Como niño quiero ver e interactuar con mi mascota en 3D y equiparla & 8 & Should & S3 & DH & 1.4.5 & Visor 3D (three.js) global; compra y equipamiento; mascota por defecto al registrarse \\ \hline
+US13 & Como equipo necesitamos la aplicación desplegada en producción & 8 & Must & S3 & MR & 1.6.2 & Frontend en Vercel, backend + PostgreSQL en Railway, HTTPS, CORS/CSRF configurados \\ \hline
+US14 & Como niño quiero responder quizzes por edad y categoría de riesgo (RF-03) & 13 & Must & S3 & JC & 1.3.6 & Quizzes por segmento de edad; pistas; retroalimentación; monedas suman a cybercreds \\ \hline
+US15 & Como jugador quiero desbloquear logros automáticamente y reclamar recompensas & 8 & Should & S4 & MA & 1.3.7 & Logros por quiz, simulación y compras; notificación toast; reclamo de recompensa \\ \hline
+US16 & Como negocio necesito limitar mensajes por partida para controlar el costo del LLM & 5 & Must & S4 & EC & 1.5.4 & Máx. 10 mensajes de usuario y 3 intentos por partida aplicados en el backend \\ \hline
+US17 & Como jugador quiero recibir créditos y puntaje al ganar un nivel & 5 & Must & S4 & JC & 1.3.3 & Puntos con multiplicador por dificultad; créditos acreditados una sola vez por sesión \\ \hline
+US18 & Como equipo necesitamos pruebas automatizadas del backend & 8 & Must & S5 & MR & 1.6.1 & Pruebas de chat, flujo LLM y quiz ejecutables con manage.py test \\ \hline
+US19 & Como desarrollador quiero documentación técnica, README y API Swagger & 5 & Must & S5 & MA & 1.6.3 & README con instalación; Swagger en /swagger/; documento de integración \\ \hline
+US20 & Como niño quiero una interfaz legible con transiciones y un tutorial guiado & 5 & Should & S5 & DH & 1.4.6 & Tipografía en rem, transiciones de ruta, tour guiado accesible desde el dashboard \\ \hline
+US21 & Como niño quiero música, efectos y voz (TTS) de mi mascota & 8 & Could & S3 & JC & 1.4.6 & Controles de volumen persistidos; TTS de mascota; sonidos en quiz y tienda \\ \hline
+\multicolumn{2}{r}{\textbf{Total línea base / con CR-05}} & \textbf{146 / 154} & \multicolumn{5}{l}{}\\
+\end{longtable}

@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../comun}
+\input{\RutaComun/preambulo}
+
+\newenvironment{qa}{\begin{description}[leftmargin=0pt,style=nextline,font=\normalfont\bfseries\color{cdazul}]}{\end{description}}
+
+\begin{document}
+\Portada{Guion de Sustentación y Defensa}{Distribución del tiempo, guion por integrante, indicadores clave y preguntas previstas}{CD-19}{1.0}{DH}{JC, MA}{Equipo completo}
+
+\tableofcontents
+\newpage
+
+\section{Distribución del tiempo (20 minutos)}
+\begin{tabularx}{\textwidth}{@{}l l X c@{}}
+\toprule
+\textbf{Bloque} & \textbf{Expositor} & \textbf{Contenido (diapositivas)} & \textbf{Tiempo}\\
+\midrule
+1 & JC & Problema, usuarios, propuesta de valor, validación, viabilidad y enfoque híbrido (2--6) & 3:30\\
+2 & MA & Alcance, EDT, backlog, DoD y arquitectura (7--10) & 3:30\\
+3 & DH & Cronograma, Gantt, tablero, burndown, SPI/CPI y re-planificación (11--15) & 3:30\\
+4 & EC & Riesgos, materializaciones, cambios y acciones correctivas (16--19) & 3:30\\
+5 & MR & Presupuesto, EVM de costos, cierre y trazabilidad (20--23) & 3:30\\
+6 & DH + EC & Demostración en vivo del producto (24) & 2:00\\
+7 & Todos & Lecciones aprendidas y conclusiones (25--26); preguntas (27) & 0:30 + Q\&A\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Regla del equipo:} cada expositor cita al menos un indicador con su valor y señala el documento de evidencia (código CD-xx). Si una pregunta trata del tema de otro integrante, el aludido responde primero y luego se complementa.
+
+\section{Indicadores que todos deben saber de memoria}
+\begin{clave}[Tarjeta de indicadores]
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Alcance & \SPtotal{} SP entregados (\SPbase{} base + 8 de CR-05); \NumHU{} historias; 100\,\%\\
+Plazo & Release 27/02/2026 frente a 08/02/2026: +\DiasRetraso{} días; SPI mínimo \SPIsCinco{} (S5), final \SPIfinal\\
+Costo & BAC \BAC; AC \ACtotal; CPI \CPIfinal; desviación \DesvCosto\\
+Horas & \HorasReal{} reales frente a \HorasPlan{} planificadas (\DesvHoras)\\
+Riesgos & \NumRiesgos{} identificados, \NumRiesgosMat{} materializados; exposición \ExpIni{} $\rightarrow$ \ExpRes{} ($-$\RedExp)\\
+Cambios & \NumCambios{} solicitudes: \NumCambiosAprob{} aprobadas, 1 diferida, 1 rechazada\\
+Producto & 6 escenarios IA; USD 0.077 por usuario gratuito al mes; margen Pro 80.7\,\%\\
+Viabilidad & VAN S/~46\,787 (15\,\%); TIR 83.4\,\%; recuperación en el año 3\\
+\end{tabularx}
+\end{clave}
+
+\section{Guion por integrante}
+\subsection{Bloque 1 — \nJC{} (Director / PO)}
+\begin{enumerate}
+  \item “Los niños de 6 a 12 años saben la regla de no dar sus datos, pero nunca la practican frente a alguien que insiste. Ese es el problema.”
+  \item Usuarios: niños por segmento de edad, padres que compran y docentes. Propuesta de valor: práctica conversacional con IA en un entorno seguro.
+  \item Validación: hipótesis H1--H7 con encuesta, entrevistas y prueba de usabilidad (CD-02); prueba de concepto técnica en producción.
+  \item Viabilidad: margen Pro de 80.7\,\%, VAN positivo en el escenario base; la variable crítica es la conversión (sensibilidad en CD-03).
+  \item Enfoque híbrido: PMBOK para las líneas base y el control; Scrum para construir el producto con IA, que tiene mucha incertidumbre.
+\end{enumerate}
+
+\subsection{Bloque 2 — \nMA{} (Backend / Arquitecto)}
+\begin{enumerate}
+  \item Enunciado de alcance: qué incluye y qué excluye (panel para padres, pagos, app móvil).
+  \item EDT de 3 niveles: 7 entregables y 32 paquetes, con regla del 100\,\% (\HorasPlan{} h = \BAC).
+  \item Backlog de 20 historias en \SPbase{} SP, priorizadas con MoSCoW; cada una trazada a un paquete de la EDT. DoR y DoD.
+  \item Arquitectura: SPA en Vercel, API en Railway, PostgreSQL y LLM vía OpenRouter; la lógica del juego vive en el servidor.
+\end{enumerate}
+
+\subsection{Bloque 3 — \nDH{} (Scrum Master)}
+\begin{enumerate}
+  \item Cadencia de sprints de una semana; 5 hitos; ruta crítica G05 $\rightarrow$ US01 $\rightarrow$ US07 $\rightarrow$ US08 $\rightarrow$ US11 $\rightarrow$ US13 $\rightarrow$ US14 $\rightarrow$ US18 $\rightarrow$ US19.
+  \item Gantt plan vs. real: H2 un día antes, H3 cinco días antes, H4 \DiasRetraso{} días tarde.
+  \item Burndown: plano entre S3 y S5 por la pausa (R05). SPI de \SPIsTres{} a \SPIsCinco.
+  \item Decisión: CR-06 con 3 sprints de recuperación, que cumplieron 57 de 57 SP.
+  \item Autocrítica: el umbral de 0.80 se cruzó en S4 y la re-planificación se formalizó en S5. Debió ser automática.
+\end{enumerate}
+
+\subsection{Bloque 4 — \nEC{} (IA, Riesgos y Cambios)}
+\begin{enumerate}
+  \item Método P$\times$I con escalas de 1 a 5, RBS de 7 categorías y 12 riesgos; contingencia del 10\,\% calculada con el valor monetario esperado.
+  \item Materializados: R01 (504 del LLM), R04 (despliegue), R05 (disponibilidad), R07 (secretos), R08 (contratos de API), R12 (defectos).
+  \item Exposición: \ExpIni{} $\rightarrow$ \ExpRes{}. Mapa de calor inicial frente al residual.
+  \item Control de cambios: flujo del CCB, 10 solicitudes; CR-01 y CR-04 ahorraron costo; CR-09 y CR-10 protegieron 34 SP de capacidad.
+\end{enumerate}
+
+\subsection{Bloque 5 — \nMR{} (QA, DevOps y Costos)}
+\begin{enumerate}
+  \item Presupuesto ascendente: \CostoLabPlan{} laboral + \CostoNoLabPlan{} no laboral = BAC \BAC; reservas de contingencia y de gestión.
+  \item EVM: curvas PV, EV y AC; CPI final \CPIfinal. El sobrecosto viene de las horas; el gasto en efectivo fue menor al planificado.
+  \item Cierre: cumplimiento de objetivos (todos menos el plazo), matriz de trazabilidad historia $\rightarrow$ PR $\rightarrow$ código $\rightarrow$ aceptación, lecciones aprendidas.
+\end{enumerate}
+
+\subsection{Demostración en vivo (2 min)}
+\begin{enumerate}
+  \item Abrir \Demo{} con una cuenta de prueba ya creada.
+  \item Dashboard $\rightarrow$ Modo historia $\rightarrow$ isla 1. Escribir “¿quién eres?” y luego rechazar dos pedidos de datos.
+  \item Escribir un teléfono ficticio para mostrar cómo se detecta el dato y se pierde una vida.
+  \item Mostrar un quiz con pista de la mascota y la tienda con cybercreds.
+  \item \textbf{Plan B:} si falla la red o el LLM, mostrar Swagger (\texttt{/swagger/}) y explicar el flujo con la diapositiva de arquitectura.
+\end{enumerate}
+
+\section{Preguntas previstas y respuestas}
+\subsection{Gestión general}
+\begin{qa}
+\item[¿Por qué un enfoque híbrido y no solo Scrum?]
+Porque el patrocinador necesita líneas base (alcance, cronograma y costo) para comparar plan contra real, y el producto con IA necesita iteraciones cortas. El puente entre ambos es convertir story points en valor ganado.
+\item[¿Cómo calcularon el EV en un proyecto ágil?]
+El valor de S0 se gana al aprobar la línea base. El resto del presupuesto del MVP se reparte entre las \SPbase{} SP (\ValorSP{} por SP), y una historia suma su valor cuando cumple la DoD y se integra en \texttt{main} (AgileEVM).
+\item[Si terminaron tarde, ¿por qué el SPI final es 1.00?]
+Es una limitación conocida del SPI: al completarse todo el trabajo, EV = PV. Por eso la desviación de plazo se reporta en días (+\DiasRetraso). La mejora propuesta es usar \emph{earned schedule}.
+\end{qa}
+
+\subsection{Para JC}
+\begin{qa}
+\item[¿Cómo validaron que el problema existe?]
+Con siete hipótesis medibles y tres instrumentos (encuesta, entrevistas y usabilidad), además de la prueba de concepto en producción. Los criterios de aceptación de cada hipótesis están en CD-02.
+\item[¿Qué pasa si nadie paga el plan Pro?]
+En el escenario pesimista el VAN es negativo. La respuesta es priorizar licencias B2B, que tienen bajo costo marginal, y bajar las partidas gratuitas; eso está en el análisis de sensibilidad de CD-03.
+\end{qa}
+
+\subsection{Para MA}
+\begin{qa}
+\item[¿Cómo garantizan que la EDT y el backlog son coherentes?]
+Cada historia tiene un código de EDT. Las horas de los paquetes suman el BAC, y todo sale de una fuente única de datos que genera las tablas de todos los documentos.
+\item[¿Por qué la lógica del juego está en el backend?]
+Para que el cliente no pueda manipular vidas, puntos ni créditos, y para aplicar los límites de costo por partida.
+\end{qa}
+
+\subsection{Para DH}
+\begin{qa}
+\item[¿Qué hicieron cuando el SPI de S1 bajó?]
+AC-01: trabajo en pareja en las historias de integración, con el DTO acordado en Swagger antes de codificar. En S2 el SPI subió a \SPIsDos.
+\item[¿Por qué no recortaron alcance en vez de mover la fecha?]
+Todas las historias pendientes eran Must y el patrocinador priorizaba el alcance completo. El CCB eligió mover la fecha y aumentar la dedicación temporalmente.
+\end{qa}
+
+\subsection{Para EC}
+\begin{qa}
+\item[¿Cómo evitan que la IA diga algo inapropiado a un niño?]
+Con prompts restringidos por escenario, detección de patrones en el servidor, revisión manual de los 6 escenarios y la posibilidad de desactivar un escenario desde el admin (R03, plan de contingencia).
+\item[¿Cómo dimensionaron la reserva de contingencia?]
+Con el valor monetario esperado (probabilidad por costo de impacto) de los riesgos con impacto en costo: unos S/~1\,300, que se redondeó al 10\,\% del BAC.
+\end{qa}
+
+\subsection{Para MR}
+\begin{qa}
+\item[¿Por qué valorizar las horas si no se pagan?]
+Para medir el costo de oportunidad y poder aplicar EVM: sin un costo real no se puede calcular el CPI.
+\item[¿El sobrecosto se pudo evitar?]
+En parte: el retrabajo de US11 (8 SP) se habría evitado con pruebas automatizadas del flujo de ganar o perder desde S2. Es una lección registrada en CD-15.
+\end{qa}
+\end{document}

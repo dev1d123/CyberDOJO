@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../comun}
+\input{\RutaComun/preambulo}
+
+\begin{document}
+\Portada{Acta de Aceptación de Entregables}{Verificación de conformidad frente a los criterios de aceptación planificados}{CD-14}{1.0}{JC}{MR}{Patrocinador académico}
+
+\section{Datos de la aceptación}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{4.4cm} X@{}}
+\toprule
+Proyecto & \ProyectoLargo\\
+Versión del producto & v1.0 (release del 27/02/2026) y documentación de cierre (14/12/2026)\\
+Lugar y fecha & Arequipa, 14 de diciembre de 2026\\
+Participantes & \nJC{} (PO), \nDH{} (SM), \nMA, \nEC, \nMR\\
+Método de verificación & Demostración en producción (\Demo), revisión de PR integrados, ejecución de pruebas y revisión documental contra la DoD (CD-04)\\
+\bottomrule
+\end{tabularx}
+
+\section{Aceptación del producto por historia de usuario}
+\Tabla{aceptacion_hu}
+
+\section{Aceptación de entregables de gestión y académicos}
+\begin{tabularx}{\textwidth}{@{}l X l c@{}}
+\toprule
+\textbf{Código} & \textbf{Entregable y criterio de aceptación} & \textbf{Resp.} & \textbf{Resultado}\\
+\midrule
+CD-01 & Acta de constitución con caso de negocio, objetivos SMART, interesados y firmas & JC & \si\\
+CD-02 & Plan de validación con hipótesis, instrumentos, protocolo ético y registro de resultados & JC & \si{} (resultados de campo por completar)\\
+CD-03 & Estudio de viabilidad técnica, operativa, legal, económica (VAN/TIR) y de emprendimiento & JC, MR & \si\\
+CD-04 & Enunciado de alcance, EDT con regla del 100\,\%, backlog con criterios, DoR y DoD & MA & \si\\
+CD-05 & Cronograma con sprints, hitos, dependencias, ruta crítica y Gantt plan vs. real & DH & \si\\
+CD-06 & Organigrama, roles, RACI (una A por fila), histograma y comunicaciones & DH & \si\\
+CD-07 & Presupuesto bottom-up con reservas, curva S y umbrales de control & MR & \si\\
+CD-08 & Plan de riesgos con escalas, RBS, registro P$\times$I y contingencias & EC & \si\\
+CD-09 & Tablero con columnas, WIP, estados por sprint y PR trazados & DH & \si\\
+CD-10 & Informes de avance con SPI, CPI, burndown, burnup y velocidad & DH & \si\\
+CD-11 & Registro de cambios con impacto y decisión del CCB & EC & \si\\
+CD-12 & Seguimiento de riesgos y bitácora de acciones correctivas & EC & \si\\
+CD-13 & Documentación técnica y de usuario reproducible & MA & \si\\
+CD-15 & Informe de cierre con trazabilidad y lecciones aprendidas & MR & \si\\
+CD-16 & Propuesta de artículo (problema, enfoque, método, indicadores, resultados, discusión, referencias) & MA & \si\\
+CD-17--19 & Diapositivas, matriz de contribución individual y guion de defensa & DH & \si\\
+\bottomrule
+\end{tabularx}
+
+\section{Observaciones y condiciones}
+\begin{enumerate}
+  \item \textbf{AC-08:} antes del cierre formal deben rotarse las credenciales de Cloudinary que aparecieron en la documentación del repositorio y reemplazarse por marcadores.
+  \item \textbf{CD-02:} completar la tabla de resultados de validación de campo con los datos reales recolectados.
+  \item El panel para padres (CR-09) y la pasarela de pagos (CR-10) quedan fuera del alcance aceptado y pasan a la fase 2 del emprendimiento.
+\end{enumerate}
+
+\section{Declaración de conformidad}
+Los firmantes declaran que los entregables listados cumplen los criterios de aceptación de la línea base de alcance (CD-04) y de sus cambios aprobados (CD-11), con las observaciones indicadas.
+
+\vspace{1cm}
+\begin{center}
+\Firma{\nJC}{Product Owner / Director}\hfill
+\Firma{\nDH}{Scrum Master}\hfill
+\Firma{\nMA}{Líder de Backend}\\[0.6cm]
+\Firma{\nEC}{IA, Riesgos y Cambios}\hfill
+\Firma{\nMR}{QA, DevOps y Costos}\hfill
+\Firma{Silva Fernández, J. M.}{Patrocinador académico}
+\end{center}
+\end{document}

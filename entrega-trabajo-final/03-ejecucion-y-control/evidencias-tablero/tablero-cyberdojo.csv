@@ -1,0 +1,41 @@
+﻿ID,Title,Type,Assignee,Story Points,Sprint (plan),Status,Closed at,WBS,Labels
+US01,Como niño quiero registrarme e iniciar sesión de forma segura para guardar mi progreso,Historia,"Alvarez Choque, Miguel Ángel",8,S1,Done,10/01/2026,1.3.1,producto
+US02,"Como usuario quiero editar mi perfil (avatar, país, preferencias) para personalizar la experiencia",Historia,"Huamani Ollachica, David Alfredo",5,S1,Done,14/01/2026,1.4.1,producto
+US03,Como padre/docente quiero un cuestionario inicial que estime el nivel de riesgo del niño,Historia,"Huamani Ollachica, David Alfredo",8,S1,Done,12/01/2026,1.3.2,producto
+US04,"Como jugador quiero ganar XP, niveles y cybercreds para sentir avance",Historia,"Alvarez Choque, Miguel Ángel",5,S1,Done,11/01/2026,1.3.3,producto
+US05,Como jugador quiero tener una mascota virtual que me acompañe,Historia,"Ramirez Ccahuana, Max Edu",5,S1,Done,11/01/2026,1.3.3,producto
+US06,Como jugador quiero minijuegos cortos (swipe) para reforzar conceptos,Historia,"Ramirez Ccahuana, Max Edu",5,S1,Done,11/01/2026,1.3.4,producto
+US07,Como sistema necesito un servicio LLM que interprete al antagonista de cada escenario,Historia,"Cuno Salazar, Eduardo Joel",8,S2,Done,13/01/2026,1.5.1,producto
+US08,Como niño quiero chatear con un antagonista simulado y practicar cómo resistir,Historia,"Cuno Salazar, Eduardo Joel",13,S2,Done,17/01/2026,1.5.2,producto
+US09,Como niño quiero un dashboard y un mapa de 6 islas (modo historia) para elegir escenarios,Historia,"Huamani Ollachica, David Alfredo",8,S2,Done,17/01/2026,1.4.3,producto
+US10,Como jugador quiero una tienda y una sección de retos para usar mis créditos,Historia,"Huamani Ollachica, David Alfredo",8,S2,Done,16/01/2026,1.4.5,producto
+US11,Como sistema debo detectar datos sensibles (regex + IA) y descontar vidas,Historia,"Cuno Salazar, Eduardo Joel",8,S2,Done,18/02/2026,1.5.3,producto
+US12,Como niño quiero ver e interactuar con mi mascota en 3D y equiparla,Historia,"Huamani Ollachica, David Alfredo",8,S3,Done,19/01/2026,1.4.5,producto
+US13,Como equipo necesitamos la aplicación desplegada en producción,Historia,"Ramirez Ccahuana, Max Edu",8,S3,Done,20/01/2026,1.6.2,producto
+US14,Como niño quiero responder quizzes por edad y categoría de riesgo (RF-03),Historia,"Chura Acabana, Julio Rubén",13,S3,Done,13/02/2026,1.3.6,producto
+US15,Como jugador quiero desbloquear logros automáticamente y reclamar recompensas,Historia,"Alvarez Choque, Miguel Ángel",8,S4,Done,22/02/2026,1.3.7,producto
+US16,Como negocio necesito limitar mensajes por partida para controlar el costo del LLM,Historia,"Cuno Salazar, Eduardo Joel",5,S4,Done,23/02/2026,1.5.4,producto
+US17,Como jugador quiero recibir créditos y puntaje al ganar un nivel,Historia,"Chura Acabana, Julio Rubén",5,S4,Done,18/02/2026,1.3.3,producto
+US18,Como equipo necesitamos pruebas automatizadas del backend,Historia,"Ramirez Ccahuana, Max Edu",8,S5,Done,25/02/2026,1.6.1,producto
+US19,"Como desarrollador quiero documentación técnica, README y API Swagger",Historia,"Alvarez Choque, Miguel Ángel",5,S5,Done,27/02/2026,1.6.3,producto
+US20,Como niño quiero una interfaz legible con transiciones y un tutorial guiado,Historia,"Huamani Ollachica, David Alfredo",5,S5,Done,25/02/2026,1.4.6,producto
+US21,"Como niño quiero música, efectos y voz (TTS) de mi mascota",Historia,"Chura Acabana, Julio Rubén",8,S3,Done,20/01/2026,1.4.6,producto
+G01,Acta de constitución y caso de negocio,Gestión,"Chura Acabana, Julio Rubén",0,S0,Done,06/01/2026,1.1.1,gestion
+G02,Registro de interesados,Gestión,"Chura Acabana, Julio Rubén",0,S0,Done,06/01/2026,1.1.1,gestion
+G03,Instrumentos de validación de usuarios,Gestión,"Chura Acabana, Julio Rubén",0,S1,Done,10/01/2026,1.1.1,gestion
+G04,Estudio de viabilidad,Gestión,"Chura Acabana, Julio Rubén",0,S1,Done,11/01/2026,1.1.1,gestion
+G05,"Enunciado de alcance, EDT y product backlog",Gestión,"Alvarez Choque, Miguel Ángel",0,S0,Done,06/01/2026,1.1.2,gestion
+G06,Cronograma y plan de sprints,Gestión,"Huamani Ollachica, David Alfredo",0,S0,Done,06/01/2026,1.1.2,gestion
+G07,Plan de recursos y matriz RACI,Gestión,"Huamani Ollachica, David Alfredo",0,S0,Done,06/01/2026,1.1.2,gestion
+G08,Presupuesto y línea base de costos,Gestión,"Ramirez Ccahuana, Max Edu",0,S0,Done,06/01/2026,1.1.2,gestion
+G09,Plan y matriz de riesgos,Gestión,"Cuno Salazar, Eduardo Joel",0,S0,Done,06/01/2026,1.1.2,gestion
+G10,Configuración y mantenimiento del tablero,Gestión,"Huamani Ollachica, David Alfredo",0,S0,Done,27/02/2026,1.1.3,gestion
+G11,Informes de avance plan vs. real,Gestión,"Huamani Ollachica, David Alfredo",0,S1,Done,27/02/2026,1.1.3,gestion
+G12,Comité de control de cambios,Gestión,"Cuno Salazar, Eduardo Joel",0,S1,Done,10/12/2026,1.1.3,gestion
+G13,Seguimiento de riesgos y acciones correctivas,Gestión,"Cuno Salazar, Eduardo Joel",0,S1,Done,13/12/2026,1.1.3,gestion
+G14,Control de costos (EVM),Gestión,"Ramirez Ccahuana, Max Edu",0,S1,Done,27/02/2026,1.1.3,gestion
+G15,Documentación técnica y de usuario,Gestión,"Alvarez Choque, Miguel Ángel",0,S5,Done,12/12/2026,1.6.3,gestion
+G16,Acta de aceptación de entregables,Gestión,"Chura Acabana, Julio Rubén",0,C,Done,14/12/2026,1.1.4,gestion
+G17,Informe de cierre y lecciones aprendidas,Gestión,"Ramirez Ccahuana, Max Edu",0,C,Done,14/12/2026,1.1.4,gestion
+G18,Propuesta de artículo,Gestión,"Alvarez Choque, Miguel Ángel",0,C,Done,14/12/2026,1.7.1,gestion
+G19,Diapositivas y guion de sustentación,Gestión,"Huamani Ollachica, David Alfredo",0,C,Done,15/12/2026,1.7.2,gestion

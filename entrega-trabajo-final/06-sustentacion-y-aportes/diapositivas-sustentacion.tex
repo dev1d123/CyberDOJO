@@ -1,0 +1,491 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\addto\extrasspanish{\spanishplainpercent}\AtBeginDocument{\spanishplainpercent}
+\usepackage{lmodern,booktabs,array,tabularx,multirow,colortbl,adjustbox,pifont}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{pgfgantt}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\definecolor{cdazul}{HTML}{1F3A68}\definecolor{cdceleste}{HTML}{DCE8F7}\definecolor{cdgris}{HTML}{E9ECEF}
+\definecolor{cdacento}{HTML}{19A974}\definecolor{cdrojo}{HTML}{D64545}\definecolor{cdamarillo}{HTML}{F2B705}
+\definecolor{cdverde}{HTML}{3BAA5C}\definecolor{cdnaranja}{HTML}{E8772E}
+\def\RutaComun{../comun}
+\input{\RutaComun/datos}
+\input{\RutaComun/tablas/graficos}
+\newcommand{\Tabla}[1]{{\scriptsize\setlength{\tabcolsep}{3pt}\input{\RutaComun/tablas/#1}}}
+\newcommand{\si}{\textcolor{cdverde}{\ding{51}}}
+\newcommand{\no}{\textcolor{cdrojo}{\ding{55}}}
+
+\usetheme{default}
+\setbeamercolor{frametitle}{bg=cdazul,fg=white}
+\setbeamercolor{title}{fg=cdazul}
+\setbeamercolor{structure}{fg=cdazul}
+\setbeamercolor{block title}{bg=cdazul,fg=white}
+\setbeamercolor{block body}{bg=cdceleste}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=0.4cm,rightskip=0.4cm]{frametitle}\usebeamerfont{frametitle}\insertframetitle\hfill{\scriptsize\expositor}\end{beamercolorbox}}
+\newcommand{\expositor}{}
+\newcommand{\Expone}[1]{\renewcommand{\expositor}{\colorbox{cdacento}{\textcolor{white}{\scriptsize #1}}}}
+\setbeamertemplate{footline}{\begin{beamercolorbox}[wd=\paperwidth,ht=2.2ex,dp=1ex,leftskip=0.4cm,rightskip=0.4cm]{frametitle}\tiny CyberDOJO · Gestión de Proyectos de Software · EPIS--UNSA\hfill\insertframenumber/\inserttotalframenumber\end{beamercolorbox}}
+\pgfplotsset{cdp/.style={width=\linewidth,height=5.2cm,xtick={0,...,8},xticklabels={S0,S1,S2,S3,S4,S5,S6*,S7*,S8*},restrict x to domain=0:8,xmin=0,xmax=8,ymajorgrids,grid style={gray!25},legend style={font=\tiny},tick label style={font=\scriptsize}}}
+
+\title{CyberDOJO}
+\subtitle{Gestión híbrida PMBOK--Scrum de una plataforma gamificada con IA para la educación en ciberseguridad infantil}
+\author{Chura Acabana, J. R. · Huamani Ollachica, D. A. · Alvarez Choque, M. Á. · Cuno Salazar, E. J. · Ramirez Ccahuana, M. E.}
+\institute{Universidad Nacional de San Agustín de Arequipa — EPIS\\Curso: Gestión de Proyectos de Software · Docente: Silva Fernández, Jesús Martín}
+\date{15 de diciembre de 2026}
+
+\begin{document}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[cdazul] (current page.north west) rectangle ([yshift=-1.4cm]current page.north east);
+\fill[cdacento] ([yshift=-1.4cm]current page.north west) rectangle ([yshift=-1.55cm]current page.north east);
+\node[text=white,font=\small\bfseries] at ([yshift=-0.7cm]current page.north) {UNIVERSIDAD NACIONAL DE SAN AGUSTÍN DE AREQUIPA — EPIS};
+\end{tikzpicture}
+\vspace{1.2cm}
+\titlepage
+\end{frame}
+
+% ============================ JC ============================
+\Expone{JC}
+\begin{frame}{El problema}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\begin{itemize}
+\item Uno de cada tres usuarios de Internet es menor de edad (UNICEF, 2017).
+\item En juegos y chats, los niños de 6 a 12 años reciben \textbf{ingeniería social}: \emph{phishing}, suplantación, pretextos, \emph{grooming}.
+\item Los recursos actuales son \textbf{pasivos}: el niño sabe la regla, pero no la \emph{practica} frente a alguien que insiste.
+\item No existe un entorno seguro en español para \textbf{equivocarse sin consecuencias}.
+\end{itemize}
+\column{0.42\textwidth}
+\begin{block}{Pregunta de gestión}
+¿Cómo integrar la planificación PMBOK con la ejecución Scrum en un proyecto estudiantil de 8 semanas con un componente de IA incierto?
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Usuarios y propuesta de valor}
+\small
+\begin{tabular}{@{}p{3cm}p{5.2cm}p{5.2cm}@{}}\toprule
+\textbf{Segmento} & \textbf{Necesidad} & \textbf{CyberDOJO}\\\midrule
+Niños 6--9 & Aprender jugando, lenguaje simple & Mascota, quiz por edad, audio y TTS\\
+Niños 10--12 & Practicar contra engaños realistas & Antagonista de IA en 6 islas\\
+Padres & Saber si su hijo está preparado & Nivel de riesgo, progreso, plan Pro\\
+Docentes & Material interactivo & Escenarios por sesión, licencia B2B\\\bottomrule
+\end{tabular}
+\vspace{0.3cm}
+\begin{block}{Propuesta de valor}
+Práctica \textbf{conversacional y adaptativa} con IA en un entorno 100\,\% seguro: detecta cuando el niño revela datos y convierte el error en aprendizaje (vidas, puntos y mascota).
+\end{block}
+\end{frame}
+
+\begin{frame}{Validación de la necesidad y de los usuarios}
+\begin{columns}[T]
+\column{0.5\textwidth}\small
+\textbf{7 hipótesis medibles (CD-02)}
+\begin{itemize}
+\item H1: $\geq$70\,\% de padres percibe exposición
+\item H3: utilidad percibida $\geq$ 4/5
+\item H4: $\geq$15\,\% pagaría $\leq$ USD 5/mes
+\item H6: $\geq$70\,\% de niños completa la partida
+\item H7: $\geq$60\,\% gana el segundo intento
+\end{itemize}
+\column{0.48\textwidth}\small
+\textbf{Instrumentos}
+\begin{itemize}
+\item Encuesta de 12 ítems Likert (padres y docentes)
+\item Entrevista a 5 docentes
+\item Prueba de usabilidad con consentimiento y asentimiento
+\item \si{} Prueba de concepto técnica en producción
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Viabilidad del emprendimiento}
+\begin{columns}[T]
+\column{0.45\textwidth}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Costo por usuario gratuito & USD 0.077/mes\\
+Costo por usuario Pro & USD 0.955/mes\\
+Precio Pro & USD 4.99/mes\\
+\textbf{Margen bruto Pro} & \textbf{80.7\,\%}\\\midrule
+\textbf{VAN (15\,\%)} & \textbf{S/~46\,787}\\
+\textbf{TIR} & \textbf{83.4\,\%}\\
+Recuperación & Año 3\\\bottomrule
+\end{tabular}
+\column{0.53\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.6cm,ybar,bar width=7pt,symbolic x coords={A0,A1,A2,A3},xtick=data,ylabel={\scriptsize miles S/},legend style={font=\tiny,at={(0.02,0.98)},anchor=north west},tick label style={font=\scriptsize},ymajorgrids,grid style={gray!25}]
+\addplot[fill=cdrojo!70] coordinates {(A0,-15.7) (A1,-15.2) (A2,-22.7) (A3,-13.8)};
+\addplot[fill=cdazul] coordinates {(A0,-15.7) (A1,-4.4) (A2,15.8) (A3,82.6)};
+\addplot[fill=cdacento] coordinates {(A0,-15.7) (A1,2.3) (A2,38.0) (A3,138.6)};
+\legend{Pesimista,Base,Optimista}
+\end{axis}
+\end{tikzpicture}
+{\scriptsize Variable crítica: la conversión a Pro $\rightarrow$ estrategia B2C + B2B.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Enfoque de gestión: híbrido PMBOK + Scrum}
+\begin{center}
+\begin{tikzpicture}[b/.style={draw=cdazul,rounded corners,fill=cdceleste,text width=4.4cm,align=left,font=\scriptsize,minimum height=2.6cm}]
+\node[b] (P) at (0,0) {\textbf{Predictivo (PMBOK)}\\Acta · EDT · cronograma con hitos · presupuesto con reservas · registro de riesgos · CCB · aceptación y cierre};
+\node[b,fill=cdacento!15,draw=cdacento] (A) at (9.6,0) {\textbf{Ágil (Scrum)}\\Backlog MoSCoW · sprints de 1 semana · planning, daily, review, retro · tablero enlazado a PR};
+\node[draw=cdnaranja,fill=cdnaranja!15,rounded corners,text width=3.4cm,align=center,font=\scriptsize] (E) at (4.8,0) {\textbf{Puente}\\Historia $\leftrightarrow$ paquete EDT\\SP $\rightarrow$ valor ganado\\SPI / CPI por sprint};
+\draw[-{Stealth},thick,cdazul] (P)--(E); \draw[-{Stealth},thick,cdacento] (A)--(E);
+\end{tikzpicture}
+\end{center}
+\small \textbf{Justificación:} el patrocinador necesita líneas base; la IA y la motivación infantil son inciertas; el equipo trabaja a tiempo parcial.
+\end{frame}
+
+% ============================ MA ============================
+\Expone{MA}
+\begin{frame}{Alcance del proyecto}
+\begin{columns}[T]
+\column{0.5\textwidth}\small
+\textbf{Incluye}
+\begin{itemize}
+\item SPA Vue 3 + API Django (7 módulos)
+\item IA conversacional con 6 escenarios y detección de datos sensibles
+\item Quiz RF-03, onboarding, progresión, mascotas, logros
+\item Producción, pruebas y documentación
+\item Documentos de gestión y artículo
+\end{itemize}
+\column{0.48\textwidth}\small
+\textbf{Excluye}
+\begin{itemize}
+\item App móvil nativa
+\item Panel para padres (CR-09, fase 2)
+\item Pasarela de pagos (CR-10)
+\item LMS, multilenguaje, IA propia
+\end{itemize}
+\begin{block}{Línea base}
+\SPbase{} SP · 20 historias · \HorasPlan{} h · BAC \BAC
+\end{block}
+\end{columns}
+\end{frame}
+
+\begin{frame}{EDT: 7 entregables, 32 paquetes de trabajo}
+\begin{center}
+\adjustbox{max width=\linewidth,max height=0.8\textheight}{\Tabla{edt_arbol}}
+\end{center}
+\end{frame}
+
+\begin{frame}{Product backlog, DoR y DoD}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=12pt,width=\linewidth,height=4.6cm,symbolic x coords={S1,S2,S3,S4,S5},xtick=data,ylabel={\scriptsize SP planificados},ymin=0,ymax=55,nodes near coords,nodes near coords style={font=\tiny},tick label style={font=\scriptsize}]
+\addplot[fill=cdazul] coordinates {(S1,36) (S2,45) (S3,29) (S4,18) (S5,18)};
+\end{axis}
+\end{tikzpicture}
+\column{0.48\textwidth}\scriptsize
+\textbf{Definition of Done}
+\begin{itemize}
+\item PR revisado e integrado en \texttt{main}
+\item Endpoint en Swagger y DTO tipado
+\item Probado según su criterio de aceptación
+\item Desplegado sin errores de build
+\item Aceptado por el PO en la review
+\end{itemize}
+\textbf{Priorización MoSCoW:} 13 Must · 6 Should · 2 Could
+\end{columns}
+\end{frame}
+
+\begin{frame}{Arquitectura del producto}
+\begin{center}
+\begin{tikzpicture}[b/.style={draw=cdazul,fill=cdceleste,rounded corners=3pt,align=center,font=\scriptsize,text width=2.8cm,minimum height=1cm},
+e/.style={draw=black!50,fill=cdgris,rounded corners=3pt,align=center,font=\scriptsize,text width=2.6cm,minimum height=0.9cm},a/.style={-{Stealth},thick,cdazul}]
+\node[e] (U) at (0,0) {Niño (navegador)};
+\node[b] (F) at (3.8,0) {\textbf{Vue 3 SPA}\\Vercel CDN};
+\node[b] (B) at (3.8,-2.1) {\textbf{Django REST}\\Railway · JWT};
+\node[e] (DB) at (0,-2.1) {PostgreSQL};
+\node[e] (L) at (7.8,-2.1) {OpenRouter LLM};
+\node[e] (C) at (7.8,0) {Cloudinary};
+\draw[a] (U)--(F); \draw[a] (F)--node[right,font=\tiny]{REST+JWT}(B); \draw[a] (B)--(DB); \draw[a] (B)--node[above,font=\tiny]{prompt}(L); \draw[a] (F)--(C);
+\end{tikzpicture}
+\end{center}
+\small La lógica del juego vive en el servidor: 3 vidas, 3 intentos, máximo 10 mensajes, y detección de datos sensibles con regex + IA.
+\end{frame}
+
+% ============================ DH ============================
+\Expone{DH}
+\begin{frame}{Cronograma e hitos}
+\small
+\begin{tabular}{@{}l p{6.5cm} c c r@{}}\toprule
+\textbf{Hito} & \textbf{Criterio} & \textbf{Plan} & \textbf{Real} & \textbf{Desv.}\\\midrule
+H1 & Acta y backlog aprobados & 06/01 & 06/01 & 0 d\\
+H2 & Chat con IA en 6 escenarios & 18/01 & 17/01 & $-$1 d\\
+H3 & MVP en producción & 25/01 & 20/01 & $-$5 d\\
+\rowcolor{cdrojo!15}H4 & Release v1.0 & 08/02 & 27/02 & +\DiasRetraso{} d\\
+H5 & Cierre y sustentación & 15/12 & 15/12 & 0 d\\\bottomrule
+\end{tabular}
+\vspace{0.3cm}
+
+\textbf{Ruta crítica:} G05 $\rightarrow$ US01 $\rightarrow$ US07 $\rightarrow$ US08 $\rightarrow$ US11 $\rightarrow$ US13 $\rightarrow$ US14 $\rightarrow$ US18 $\rightarrow$ US19 $\rightarrow$ H4
+\end{frame}
+
+\begin{frame}{Gantt: línea base vs. ejecución real}
+\begin{center}
+\adjustbox{max width=\linewidth,max height=0.84\textheight}{\Tabla{gantt}}
+\end{center}
+\end{frame}
+
+\begin{frame}{Tablero y flujo de trabajo}
+\begin{columns}[T]
+\column{0.45\textwidth}\small
+\begin{itemize}
+\item Columnas: Backlog $\rightarrow$ Por hacer $\rightarrow$ En progreso (WIP 2) $\rightarrow$ En revisión (PR) $\rightarrow$ Hecho
+\item 40 tarjetas: 21 historias + 19 de gestión
+\item 1 rama + 1 PR por funcionalidad
+\item \textbf{33 PR integrados} · 302 commits · 26 ramas
+\end{itemize}
+\column{0.53\textwidth}
+\adjustbox{max width=\linewidth}{\Tabla{tarjetas_resp}}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Burndown y velocidad}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{tikzpicture}
+\begin{axis}[cdp,ylabel={\scriptsize SP restantes},ymin=0,ymax=155]
+\addplot[thick,dashed,cdazul,mark=o,mark size=1.2pt] coordinates {\CoordBurnPlan};
+\addplot[very thick,cdrojo,mark=*,mark size=1.2pt] coordinates {\CoordBurnReal};
+\draw[cdamarillo!80!black,fill=cdamarillo!25,opacity=0.5] (axis cs:3.15,0) rectangle (axis cs:5.85,155);
+\legend{Plan,Real}
+\end{axis}
+\end{tikzpicture}
+\column{0.5\textwidth}
+\begin{tikzpicture}
+\begin{axis}[cdp,xmin=-0.5,xmax=8.5,ybar,bar width=4pt,ylabel={\scriptsize SP por sprint},ymin=0,ymax=60]
+\addplot[fill=cdazul!40] coordinates {\CoordVelPlan};
+\addplot[fill=cdacento] coordinates {\CoordVelReal};
+\legend{Plan,Real}
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\small Burndown plano entre S3 y S5 por la pausa del equipo (R05). Recuperación en S6*--S8*: 57/57 SP.
+\end{frame}
+
+\begin{frame}{SPI/CPI y decisión de re-planificación}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\begin{tikzpicture}
+\begin{axis}[cdp,ymin=0.5,ymax=1.45,legend pos=north east]
+\addplot[very thick,cdazul,mark=*,mark size=1.2pt] coordinates {\CoordSPI};
+\addplot[very thick,cdnaranja,mark=square*,mark size=1.2pt] coordinates {\CoordCPI};
+\addplot[dashed,cdrojo,domain=0:8] {0.8};
+\legend{SPI,CPI,umbral 0.8}
+\end{axis}
+\end{tikzpicture}
+\column{0.43\textwidth}\small
+\begin{itemize}
+\item S1: SPI \SPIsUno{} $\rightarrow$ AC-01 (trabajo en pareja) $\rightarrow$ S2: \SPIsDos
+\item S5: SPI \SPIsCinco{} $\rightarrow$ \textbf{CR-06}: 3 sprints de recuperación
+\item Final: SPI \SPIfinal, CPI \CPIfinal
+\end{itemize}
+\begin{block}{Autocrítica}
+\scriptsize El umbral se cruzó en S4; el escalamiento debió ser automático.
+\end{block}
+\end{columns}
+\end{frame}
+
+% ============================ EC ============================
+\Expone{EC}
+\begin{frame}{Gestión de riesgos: método}
+\begin{columns}[T]
+\column{0.48\textwidth}\small
+\begin{itemize}
+\item Escalas P e I de 1 a 5; exposición = P$\times$I
+\item RBS: 7 categorías, 12 riesgos
+\item Alto ($\geq$15): revisión semanal; medio (8--14): por sprint
+\item Contingencia 10\,\% (valor monetario esperado); gestión 5\,\%
+\item Dueño + disparador + plan de contingencia por riesgo
+\end{itemize}
+\column{0.5\textwidth}
+\adjustbox{max width=\linewidth}{\Tabla{matriz_calor}}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Riesgos materializados y respuesta}
+\scriptsize
+\begin{tabular}{@{}p{2.6cm}p{5.4cm}p{4.6cm}@{}}\toprule
+\textbf{Riesgo} & \textbf{Qué ocurrió} & \textbf{Respuesta}\\\midrule
+R01 Latencia LLM & 504 en Vercel serverless & Timeout + modelo rápido\\
+R04 Despliegue & Pillow, CORS, HTTPS, URL local & AC-02, AC-06 (mismo día)\\
+R05 Disponibilidad & Pausa del 21/01 al 09/02 & AC-05 + CR-06\\
+R07 Secretos & Claves en documentación & AC-08: rotación\\
+R08 Contratos API & DTOs incorrectos & AC-03: Swagger como contrato\\
+R12 Pruebas & Defectos de vidas y logros & AC-04, AC-07\\\bottomrule
+\end{tabular}
+\vspace{0.4cm}
+\begin{block}{Resultado}
+Exposición total \ExpIni{} $\rightarrow$ \ExpRes{} (\textbf{$-$\RedExp}) · \NumRiesgosMat{} materializados, todos con respuesta ejecutada
+\end{block}
+\end{frame}
+
+\begin{frame}{Control integrado de cambios}
+\begin{columns}[T]
+\column{0.5\textwidth}\scriptsize
+\begin{tabular}{@{}l p{3.8cm} l@{}}\toprule
+CR-01 & OpenAI $\rightarrow$ OpenRouter & \si\\
+CR-02 & Eliminar slang\_engine & \si\\
+CR-04 & PythonAnywhere $\rightarrow$ Railway & \si\\
+CR-05 & Audio, TTS, tour (+8 SP) & \si\\
+CR-06 & Re-planificación (+\DiasRetraso{} d) & \si\\
+CR-07 & Límite de 10 mensajes & \si\\
+CR-08 & Render de contingencia & \si\\
+CR-09 & Panel para padres & diferido\\
+CR-10 & Pasarela de pagos & \no\\\bottomrule
+\end{tabular}
+\column{0.48\textwidth}\small
+\begin{itemize}
+\item CCB: JC, DH, EC; decisión en $\leq$ 1 día
+\item Cambios tempranos (CR-01, CR-04) $\rightarrow$ ahorro y menos bloqueos
+\item CR-09 y CR-10 habrían sumado \textbf{34 SP} fuera de la capacidad
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Acciones correctivas y su efectividad}
+\small
+\begin{itemize}
+\item \textbf{AC-01} trabajo en pareja frontend + backend $\Rightarrow$ SPI \SPIsUno{} $\rightarrow$ \SPIsDos
+\item \textbf{AC-02 / AC-06} checklist de despliegue $\Rightarrow$ incidentes resueltos el mismo día
+\item \textbf{AC-04 / AC-07} refactor de la lógica de fin de juego $\Rightarrow$ 0 defectos críticos al release
+\item \textbf{AC-05 / CR-06} re-planificación $\Rightarrow$ 57/57 SP en la recuperación, alcance completo
+\item \textbf{AC-08} rotación de credenciales $\Rightarrow$ pendiente de verificación al cierre
+\end{itemize}
+\end{frame}
+
+% ============================ MR ============================
+\Expone{MR}
+\begin{frame}{Presupuesto: línea base de costos}
+\begin{columns}[T]
+\column{0.5\textwidth}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Laboral (\HorasPlan{} h $\times$ S/~25) & \CostoLabPlan\\
+No laboral & \CostoNoLabPlan\\
+\textbf{BAC} & \textbf{\BAC}\\
+Reserva de contingencia 10\,\% & \ReservaCont\\
+\textbf{Línea base} & \textbf{\LineaBase}\\
+Reserva de gestión 5\,\% & \ReservaGest\\
+\textbf{Total} & \textbf{\PresupuestoTotal}\\\bottomrule
+\end{tabular}
+\column{0.48\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.6cm,xtick={0,...,5},xticklabels={S0,S1,S2,S3,S4,S5},ymin=0,scaled y ticks=false,yticklabel style={font=\tiny,/pgf/number format/fixed,/pgf/number format/1000 sep={\,}},tick label style={font=\scriptsize},ymajorgrids,grid style={gray!25},title={\scriptsize Curva S (PV)}]
+\addplot[very thick,cdazul,mark=*,mark size=1.2pt] coordinates {\CoordPres};
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{EVM: valor planificado, ganado y costo real}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\begin{tikzpicture}
+\begin{axis}[cdp,ymin=0,scaled y ticks=false,yticklabel style={font=\tiny,/pgf/number format/fixed,/pgf/number format/1000 sep={\,}},legend pos=north west]
+\addplot[thick,dashed,cdazul,mark=o,mark size=1.2pt] coordinates {\CoordPVsoles};
+\addplot[very thick,cdacento,mark=*,mark size=1.2pt] coordinates {\CoordEVsoles};
+\addplot[very thick,cdrojo,mark=triangle*,mark size=1.2pt] coordinates {\CoordACsoles};
+\legend{PV,EV,AC}
+\end{axis}
+\end{tikzpicture}
+\column{0.43\textwidth}\small
+\begin{itemize}
+\item AC final \ACtotal{} (\DesvCosto)
+\item CPI \CPIfinal: absorbido por la contingencia
+\item Horas \HorasReal{} frente a \HorasPlan{} (\DesvHoras)
+\item Gasto en efectivo: \EfectivoReal{} frente a \EfectivoPlan{} planificados
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Cierre: objetivos y plan vs. real}
+\small
+\begin{tabular}{@{}l l l c@{}}\toprule
+\textbf{Dimensión} & \textbf{Meta} & \textbf{Resultado} & \\\midrule
+Alcance & 100\,\% Must & \SPtotal{} SP (100\,\%) & \si\\
+Tiempo & $\leq$ 10 días hábiles & +\DiasRetraso{} días (15 hábiles) & \no\\
+Costo & CPI $\geq$ 0.90 & CPI \CPIfinal & \si\\
+Calidad & 0 defectos críticos & 0 abiertos; 3 suites de pruebas & \si\\
+Seguridad & Detección activa & Regex + IA; R03 sin incidentes & \si\\\bottomrule
+\end{tabular}
+\vspace{0.3cm}
+\adjustbox{max width=\linewidth}{\Tabla{horas}}
+\end{frame}
+
+\begin{frame}{Trazabilidad y aceptación}
+\begin{center}
+\adjustbox{max width=\linewidth}{\begin{tikzpicture}[s/.style={draw=cdazul,fill=cdceleste,rounded corners,font=\small,text width=2.3cm,align=center,minimum height=1.2cm},a/.style={-{Stealth},thick,cdazul}]
+\node[s] (a) at (0,0) {Alcance\\EDT / HU};
+\node[s] (b) at (3,0) {Tablero\\tarjeta};
+\node[s] (c) at (6,0) {Código\\rama + PR};
+\node[s] (d) at (9,0) {Aceptación\\CD-14};
+\node[s] (e) at (12,0) {Cierre\\CD-15};
+\draw[a] (a)--(b); \draw[a] (b)--(c); \draw[a] (c)--(d); \draw[a] (d)--(e);
+\end{tikzpicture}}
+\end{center}
+\small
+\begin{itemize}
+\item Las 21 historias tienen paquete EDT, PR, código, fecha de integración, aceptación y cierre (matriz en CD-15).
+\item Una sola fuente de datos genera las tablas de todos los documentos, para que las cifras coincidan.
+\end{itemize}
+\end{frame}
+
+% ============================ DEMO y cierre ============================
+\Expone{DH + EC}
+\begin{frame}{Demostración en vivo}
+\begin{columns}[T]
+\column{0.5\textwidth}\small
+\begin{enumerate}
+\item Dashboard $\rightarrow$ Modo historia $\rightarrow$ isla 1
+\item Resistir dos pedidos del antagonista
+\item Revelar un teléfono ficticio $\rightarrow$ se pierde una vida
+\item Quiz con pista de la mascota
+\item Tienda y logros con cybercreds
+\end{enumerate}
+\column{0.48\textwidth}
+\begin{block}{Producción}
+\scriptsize cyber-dojo-flame.vercel.app\\ API: cyberdojo-production.up.railway.app/swagger/
+\end{block}
+\begin{block}{Plan B}
+\scriptsize Si falla la red: Swagger + diagrama de arquitectura
+\end{block}
+\end{columns}
+\end{frame}
+
+\Expone{Todos}
+\begin{frame}{Lecciones aprendidas}
+\small
+\begin{enumerate}
+\item Planificar con un \textbf{calendario de disponibilidad} del equipo; el mayor riesgo fue humano (R05).
+\item Reportar el plazo en \textbf{días o con earned schedule}: el SPI vuelve a 1.00 al terminar.
+\item Estimar la \textbf{integración} como trabajo propio y hacerla en pareja.
+\item Automatizar las \textbf{pruebas del flujo crítico} (ganar/perder) desde el sprint en que se crea.
+\item \textbf{Desplegar temprano}: los fallos se volvieron incidentes de un día.
+\item \textbf{Nunca escribir secretos} en la documentación; usar un escáner de secretos en los PR.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Conclusiones}
+\begin{itemize}
+\item El enfoque híbrido entregó el \textbf{100\,\% del alcance} con \textbf{CPI \CPIfinal} y un retraso de \textbf{\DiasRetraso{} días} explicado por un riesgo identificado y gestionado.
+\item El \textbf{CCB}, la \textbf{reserva de contingencia} y los \textbf{cortes semanales con EVM} fueron decisivos para recuperar el proyecto.
+\item CyberDOJO es \textbf{viable}: técnicamente en producción y económicamente en el escenario base (VAN S/~46\,787).
+\item Trabajo futuro: validación educativa con pre-test y post-test, panel para padres y licencias B2B.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]
+\begin{center}
+\vspace{2cm}
+{\Huge\bfseries\color{cdazul} ¡Gracias!}\\[0.6cm]
+{\large Preguntas}\\[1cm]
+\small Repositorio: github.com/dev1d123/CyberDOJO · Demo: cyber-dojo-flame.vercel.app
+\end{center}
+\end{frame}
+\end{document}

@@ -1,0 +1,129 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\addto\extrasspanish{\spanishplainpercent}\AtBeginDocument{\spanishplainpercent}
+\usepackage{lmodern,microtype,graphicx,booktabs,array,amsmath}
+\usepackage[table]{xcolor}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\definecolor{cdazul}{HTML}{1F3A68}\definecolor{cdceleste}{HTML}{DCE8F7}\definecolor{cdgris}{HTML}{E9ECEF}
+\definecolor{cdacento}{HTML}{19A974}\definecolor{cdrojo}{HTML}{D64545}\definecolor{cdamarillo}{HTML}{F2B705}
+\definecolor{cdverde}{HTML}{3BAA5C}\definecolor{cdnaranja}{HTML}{E8772E}
+\def\RutaComun{../comun}
+\input{\RutaComun/datos}
+\input{\RutaComun/tablas/graficos}
+
+\begin{document}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
+\title{Gestión híbrida PMBOK--Scrum con valor ganado en el desarrollo de CyberDOJO, una plataforma gamificada con IA conversacional para la educación en ciberseguridad infantil}
+
+\author{
+\IEEEauthorblockN{Julio Rubén Chura Acabana, David Alfredo Huamani Ollachica, Miguel Ángel Alvarez Choque,\\ Eduardo Joel Cuno Salazar, Max Edu Ramirez Ccahuana}
+\IEEEauthorblockA{Escuela Profesional de Ingeniería de Sistemas, Facultad de Ingeniería de Producción y Servicios\\
+Universidad Nacional de San Agustín de Arequipa, Arequipa, Perú}
+}
+\maketitle
+
+\begin{abstract}
+Los niños de 6 a 12 años están expuestos a ataques de ingeniería social en juegos y chats, y los recursos educativos disponibles suelen ser pasivos. Este artículo presenta el desarrollo de CyberDOJO, una plataforma web gamificada en la que los niños practican cómo resistir engaños conversando con un antagonista simulado por un modelo de lenguaje. El foco del trabajo es la \emph{gestión del proyecto}: un enfoque híbrido que usa la planificación predictiva del PMBOK (acta, EDT, línea base de costos, registro de riesgos y control de cambios) y la ejecución con Scrum en sprints de una semana. El avance se midió con valor ganado (EVM), convirtiendo los story points en valor monetario. El equipo de cinco integrantes entregó el 100\,\% del alcance (\SPtotal{} SP, incluido un cambio aprobado) con un costo real de \ACtotal{} frente a un BAC de \BAC{} (CPI = \CPIfinal). Una pausa no planificada del equipo llevó el SPI a \SPIsCinco{} y retrasó el release \DiasRetraso{} días. Se discute cómo la re-planificación formal, la reserva de contingencia y el comité de cambios permitieron recuperar el proyecto, y qué limitaciones tiene el SPI clásico para reportar retrasos en proyectos ágiles.
+\end{abstract}
+
+\begin{IEEEkeywords}
+gestión de proyectos híbrida, PMBOK, Scrum, valor ganado, gamificación, ingeniería social, educación en ciberseguridad, modelos de lenguaje.
+\end{IEEEkeywords}
+
+\section{Introducción}
+UNICEF estima que uno de cada tres usuarios de Internet es menor de edad \cite{unicef2017}. La clasificación de riesgos en línea 4C ubica los riesgos de \emph{contacto}, como el \emph{grooming} o las solicitudes de datos por desconocidos, entre los más dañinos para la niñez \cite{livingstone2021}. La ingeniería social aprovecha la confianza y la persuasión más que las fallas técnicas \cite{hadnagy2018}. Por eso la defensa depende sobre todo de que la persona practique cómo responder. Los juegos educativos han mejorado la detección de \emph{phishing} en adultos \cite{sheng2007}. Sin embargo, casi no hay entornos en español donde un niño pueda equivocarse frente a un interlocutor persuasivo sin correr riesgos reales.
+
+El problema tiene también una dimensión de \textbf{gestión}. El producto depende de un componente de alta incertidumbre (el comportamiento de un LLM), lo que favorece la entrega iterativa. Al mismo tiempo, el contexto académico exige planificación formal, líneas base e indicadores comparables plan vs.\ real. Este trabajo responde dos preguntas: \textbf{(P1)} ¿cómo integrar la planificación predictiva del PMBOK con la ejecución Scrum en un proyecto estudiantil de 8 semanas? y \textbf{(P2)} ¿qué tan útil fue el EVM basado en story points para detectar y corregir desviaciones?
+
+\section{Trabajos relacionados}
+La gamificación aplica elementos de diseño de juegos fuera de los juegos \cite{deterding2011}. Una revisión empírica encontró efectos mayormente positivos, aunque dependientes del contexto y del usuario \cite{hamari2014}. \emph{Anti-Phishing Phil} mostró que un juego breve mejora la capacidad de identificar sitios fraudulentos \cite{sheng2007}. En gestión, el PMBOK 7.ª edición pasa de procesos a principios y dominios de desempeño, y admite enfoques predictivos, adaptativos e híbridos \cite{pmbok7}. La Guía Práctica de Ágil describe cómo combinarlos \cite{agileguide}. Sulaiman \emph{et al.} propusieron AgileEVM, que deriva PV y EV de los story points por release \cite{sulaiman2006}, idea que se adopta aquí. Boehm sentó las bases de la gestión de riesgos en software \cite{boehm1991}.
+
+\section{Enfoque de gestión}
+Se eligió un \textbf{enfoque híbrido} por tres razones: (i) el patrocinador académico necesita líneas base y documentos de control; (ii) los requisitos de la IA y de la motivación infantil son inciertos; (iii) el equipo trabaja a tiempo parcial, por lo que necesita sprints cortos y visibles.
+
+\begin{itemize}
+\item \textbf{Capa predictiva:} acta de constitución, EDT de 3 niveles (7 entregables, 32 paquetes, \HorasPlan{} h), cronograma con 5 hitos, presupuesto con reservas (contingencia 10\,\%, gestión 5\,\%), registro de 12 riesgos (P$\times$I), matriz RACI y comité de control de cambios (CCB).
+\item \textbf{Capa ágil (Scrum \cite{scrumguide}):} backlog de 20 historias (\SPbase{} SP) priorizado con MoSCoW; sprints de una semana con planning, daily asíncrono, review y retrospectiva; tablero Kanban enlazado a pull requests.
+\item \textbf{Puente:} cada historia se traza a un paquete de la EDT; el EV se calcula como el valor de S0 más los SP terminados por \ValorSP{} por SP.
+\end{itemize}
+
+\section{Método}
+\subsection{Producto}
+CyberDOJO es una SPA en Vue 3 y TypeScript con una API REST en Django REST Framework (7 módulos), base de datos PostgreSQL y un servicio de IA vía OpenRouter (Bytedance Seed 1.6 Flash y Gemini 2.5 Flash). El niño elige una de 6 islas temáticas (p.\,ej., suplantación digital o pretextos falsos) y conversa con un antagonista. Gana si resiste 3 intentos sin revelar datos y pierde si revela datos sensibles (3 vidas), que se detectan con expresiones regulares en el servidor y con el análisis del LLM. Cada partida tiene un límite de 10 mensajes.
+
+\subsection{Planificación, ejecución y evaluación}
+La planificación (sprint S0) produjo las líneas base el 06/01/2026. Cinco sprints (S1--S5) debían terminar el 08/02/2026. Al cierre de cada sprint se tomó un corte: SP terminados según la DoD (fecha de \emph{merge} en \texttt{main}), horas registradas por integrante, gasto en infraestructura, actualización de riesgos y solicitudes de cambio. Las fuentes de datos son el repositorio Git (302 commits y 33 pull requests), el tablero (40 tarjetas) y las hojas de horas.
+
+\section{Indicadores}
+\begin{table}[!t]\centering\caption{Indicadores de gestión y de producto}\label{tab:ind}
+\footnotesize
+\begin{tabular}{@{}p{2.4cm}p{3.1cm}c@{}}\toprule
+\textbf{Indicador} & \textbf{Definición} & \textbf{Meta}\\\midrule
+SPI & EV / PV & $\geq 0.90$\\
+CPI & EV / AC & $\geq 0.90$\\
+Desviación H4 & días reales $-$ días plan & $\leq 10$\\
+Cumplimiento & SP aceptados / SP comprometidos & 100\,\%\\
+Velocidad & SP terminados por sprint & 30--45\\
+Exposición al riesgo & $\sum$ P$\times$I & $-$50\,\%\\
+Cambios & aprobados / solicitados & --\\
+Costo LLM & USD/usuario gratuito/mes & $\leq 0.08$\\
+\bottomrule\end{tabular}
+\end{table}
+La Tabla~\ref{tab:ind} resume los indicadores. Los de gestión siguen el PMBOK y AgileEVM \cite{pmbok7,sulaiman2006}. Los de producto vienen de la telemetría de costos de producción.
+
+\section{Resultados}
+\subsection{Plazo y costo}
+\begin{figure}[!t]\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=4.6cm,xtick={0,...,8},xticklabels={S0,S1,S2,S3,S4,S5,S6*,S7*,S8*},
+ restrict x to domain=0:8,xmin=0,xmax=8,ymin=0.5,ymax=1.45,ymajorgrids,grid style={gray!25},
+ legend style={font=\tiny,at={(0.98,0.98)},anchor=north east},tick label style={font=\scriptsize},ylabel={\scriptsize Índice}]
+\addplot[thick,cdazul,mark=*,mark size=1.5pt] coordinates {\CoordSPI};
+\addplot[thick,cdnaranja,mark=square*,mark size=1.5pt] coordinates {\CoordCPI};
+\addplot[dashed,cdrojo,domain=0:8] {0.8};
+\legend{SPI,CPI,umbral 0.8}
+\end{axis}
+\end{tikzpicture}
+\caption{Evolución de SPI y CPI por corte. S6*--S8* son sprints de recuperación.}\label{fig:spi}
+\end{figure}
+
+En S1 el SPI fue \SPIsUno{} porque se subestimaron las historias de integración. Con trabajo en pareja (frontend + backend), en S2 subió a \SPIsDos{} y el equipo terminó 50 SP, su mayor velocidad. El MVP llegó a producción el 20/01, cinco días antes del hito H3. Entre el 21/01 y el 09/02 el equipo prácticamente no trabajó (riesgo R05): el SPI cayó a \SPIsCinco{} y solo el \PctBaseEnPlazo{} del alcance base estaba terminado al fin de la línea base (Fig.~\ref{fig:spi}). El CCB aprobó una re-planificación (CR-06) con tres sprints de recuperación, que cumplieron el 100\,\% de lo comprometido (57/57 SP). El release v1.0 salió el 27/02/2026 (+\DiasRetraso{} días). Las horas reales fueron \HorasReal{} frente a \HorasPlan{} (\DesvHoras), y el costo real fue \ACtotal{} (\DesvCosto{} sobre el BAC), cubierto por la reserva de contingencia.
+
+\subsection{Riesgos y cambios}
+De los 12 riesgos, 6 se materializaron (latencia del LLM, despliegue, disponibilidad, secretos expuestos, contratos de API y defectos por pocas pruebas). Todos tuvieron una respuesta ejecutada, y la exposición total bajó de \ExpIni{} a \ExpRes{} (\RedExp). Se evaluaron 10 solicitudes de cambio: 8 aprobadas, 1 diferida (panel para padres) y 1 rechazada (pasarela de pagos). Las dos últimas habrían sumado 34 SP.
+
+\subsection{Producto}
+Se entregaron las 21 historias. El costo del LLM por usuario gratuito es de USD 0.077 al mes y el margen bruto del plan Pro es de 80.7\,\%. La validación de campo con padres, docentes y niños está diseñada (encuesta de 12 ítems, entrevistas y protocolo de usabilidad con consentimiento) y en ejecución. Sus resultados se reportarán en la versión final del artículo.
+
+\section{Discusión}
+\textbf{Sobre P1.} La capa predictiva aportó \emph{límites}: la línea base de costos permitió absorber un cambio (CR-05) y el sobrecosto final sin tocar la reserva de gestión, y el CCB protegió el alcance. La capa ágil aportó \emph{visibilidad temprana}: el corte semanal detectó el problema de integración en S1 y la caída de actividad en S3.
+
+\textbf{Sobre P2.} El EVM con story points sirvió para detectar desviaciones, pero tiene dos limitaciones. (a) El SPI vuelve a 1.00 al terminar todo el trabajo aunque el proyecto termine tarde, así que el retraso real debe reportarse en días o con métricas de tiempo ganado (\emph{earned schedule}) \cite{lipke2003}. (b) El umbral de acción (SPI $<$ 0.80) se cruzó en S4, pero la re-planificación se formalizó una semana después, por lo que la regla de escalamiento debe ser automática.
+
+\textbf{Lecciones aprendidas.} (1) Desplegar temprano (S3) convirtió los riesgos de despliegue en incidentes de menos de un día. (2) Las historias con defectos (US11) generaron retrabajo: invertir antes en pruebas automatizadas del flujo de ganar o perder habría costado menos. (3) Los secretos no deben escribirse nunca en la documentación del repositorio. (4) La disponibilidad del equipo es el mayor riesgo en proyectos estudiantiles y debe planificarse con un calendario de ausencias.
+
+\textbf{Amenazas a la validez.} Las horas fueron registradas por los propios integrantes; la tarifa es referencial; es un solo caso y un solo equipo. El impacto educativo aún no se ha medido con niños.
+
+\section{Conclusiones}
+El enfoque híbrido PMBOK--Scrum permitió a un equipo estudiantil entregar todo el alcance de una plataforma con IA conversacional, con un CPI de \CPIfinal{} y un retraso de \DiasRetraso{} días que se explica por un riesgo identificado desde el inicio. Los elementos que más contribuyeron a recuperar el proyecto fueron el comité de cambios, la reserva de contingencia y los cortes semanales con EVM. Como trabajo futuro se proponen la validación educativa controlada (pre-test y post-test con niños) y el uso de \emph{earned schedule} para medir el plazo.
+
+\begin{thebibliography}{99}
+\bibitem{unicef2017} UNICEF, \emph{The State of the World's Children 2017: Children in a Digital World}. New York: UNICEF, 2017.
+\bibitem{livingstone2021} S. Livingstone and M. Stoilova, ``The 4Cs: Classifying online risk to children,'' CO:RE Short Report Series on Key Topics, Leibniz-Institut für Medienforschung, Hamburg, 2021.
+\bibitem{hadnagy2018} C. Hadnagy, \emph{Social Engineering: The Science of Human Hacking}, 2nd ed. Indianapolis: Wiley, 2018.
+\bibitem{sheng2007} S. Sheng \emph{et al.}, ``Anti-Phishing Phil: The design and evaluation of a game that teaches people not to fall for phish,'' in \emph{Proc. 3rd Symp. Usable Privacy and Security (SOUPS)}, 2007, pp. 88--99.
+\bibitem{deterding2011} S. Deterding, D. Dixon, R. Khaled, and L. Nacke, ``From game design elements to gamefulness: Defining gamification,'' in \emph{Proc. 15th Int. Academic MindTrek Conf.}, 2011, pp. 9--15.
+\bibitem{hamari2014} J. Hamari, J. Koivisto, and H. Sarsa, ``Does gamification work? A literature review of empirical studies on gamification,'' in \emph{Proc. 47th Hawaii Int. Conf. System Sciences}, 2014, pp. 3025--3034.
+\bibitem{pmbok7} Project Management Institute, \emph{A Guide to the Project Management Body of Knowledge (PMBOK Guide)}, 7th ed. Newtown Square, PA: PMI, 2021.
+\bibitem{agileguide} Project Management Institute and Agile Alliance, \emph{Agile Practice Guide}. Newtown Square, PA: PMI, 2017.
+\bibitem{scrumguide} K. Schwaber and J. Sutherland, \emph{The Scrum Guide}, 2020.
+\bibitem{sulaiman2006} T. Sulaiman, B. Barton, and T. Blackburn, ``AgileEVM -- Earned value management in Scrum projects,'' in \emph{Proc. AGILE 2006 Conf.}, IEEE, 2006, pp. 7--16.
+\bibitem{boehm1991} B. W. Boehm, ``Software risk management: Principles and practices,'' \emph{IEEE Software}, vol. 8, no. 1, pp. 32--41, 1991.
+\bibitem{lipke2003} W. Lipke, ``Schedule is different,'' \emph{The Measurable News}, pp. 31--34, Mar. 2003.
+\end{thebibliography}
+\end{document}

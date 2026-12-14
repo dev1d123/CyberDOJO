@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\def\RutaComun{../../comun}
+\input{\RutaComun/preambulo}
+\input{\RutaComun/tablas/kpis}
+
+\newcommand{\InformeSprint}[3]{%
+\newpage
+\begin{tcolorbox}[colback=cdazul,colframe=cdazul,coltext=white,arc=2pt]
+{\large\bfseries Informe de avance N.° #1 — #2}\\[2pt]{\small Periodo: #3}
+\end{tcolorbox}}
+
+\pgfplotsset{cdplot/.style={width=0.92\textwidth,height=6.2cm,xtick={0,...,8},xticklabels={S0,S1,S2,S3,S4,S5,S6*,S7*,S8*},
+  restrict x to domain=0:8,xmin=0,xmax=8,ymajorgrids,grid style={gray!25},legend style={font=\scriptsize}}}
+
+\begin{document}
+\Portada{Informes de Avance Plan vs. Real}{Informes periódicos por sprint con indicadores EVM, burndown y velocidad}{CD-10}{1.0}{DH}{MR, EC}{JC (Director)}
+
+\tableofcontents
+\newpage
+
+\section{Marco de medición}
+\begin{itemize}
+  \item \textbf{Alcance:} story points (SP) terminados según la DoD sobre la línea base de \SPbase{} SP. US21 (CR-05) se reporta aparte porque se financió con la reserva de contingencia.
+  \item \textbf{Fecha real} de cada historia: fecha de integración en la rama \texttt{main} del repositorio (\emph{merge} del pull request).
+  \item \textbf{EVM:} PV = presupuesto acumulado según la curva S (CD-07); EV = valor de S0 al aprobarse la línea base + SP terminados $\times$ \ValorSP; AC = horas reales $\times$ \Tarifa{} + costos no laborales reales prorrateados.
+  \item \textbf{SPI} = EV/PV; \textbf{CPI} = EV/AC. Semáforo: verde $\geq 0.95$; ámbar 0.80--0.95 (SPI) o 0.90--0.95 (CPI); rojo por debajo.
+\end{itemize}
+
+\section{Tablero de indicadores consolidado}
+\begin{center}
+\adjustbox{max width=\textwidth}{\Tabla{evm}}
+\end{center}
+
+\begin{clave}[Resultado al cierre]
+\textbf{SPI final = \SPIfinal} (todo el alcance entregado) con \textbf{\DiasRetraso{} días} de retraso en el hito H4. \textbf{CPI final = \CPIfinal}: costo real \ACtotal{} frente a un BAC de \BAC{} (\DesvCosto), cubierto por la reserva de contingencia. Horas: \HorasReal{} reales frente a \HorasPlan{} planificadas (\DesvHoras).
+\end{clave}
+
+\subsection{Cumplimiento del backlog por historia}
+\Tabla{backlog_real}
+
+\subsection{Burndown de la línea base}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[cdplot,ylabel={SP restantes},ymin=0,ymax=155,legend pos=north east]
+\addplot[thick,dashed,cdazul,mark=o] coordinates {\CoordBurnPlan};
+\addplot[very thick,cdrojo,mark=*] coordinates {\CoordBurnReal};
+\draw[cdamarillo!80!black,fill=cdamarillo!20,opacity=0.5] (axis cs:3.15,0) rectangle (axis cs:5.85,155);
+\node[font=\tiny,align=center] at (axis cs:4.5,140) {Pausa del equipo\\(R05)};
+\legend{Plan (línea base),Real}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Burndown de SP de la línea base: plan vs. real}
+\end{center}
+
+\subsection{Burnup con cambio de alcance}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[cdplot,ylabel={SP acumulados},ymin=0,ymax=165,legend pos=south east]
+\addplot[thick,dashed,cdazul,mark=o] coordinates {\CoordPV};
+\addplot[very thick,cdacento,mark=*] coordinates {\CoordEVtotal};
+\addplot[thick,black!60,const plot] coordinates {(0,146) (3,154) (8,154)};
+\legend{Plan acumulado,Real (incluye US21),Alcance total (146 $\rightarrow$ 154 por CR-05)}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Burnup: SP terminados frente al alcance, que crece con CR-05}
+\end{center}
+
+\subsection{Velocidad por sprint}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[cdplot,xmin=-0.5,xmax=8.5,ybar,bar width=9pt,ylabel={SP terminados en el sprint},ymin=0,ymax=60,legend pos=north east,nodes near coords,nodes near coords style={font=\tiny}]
+\addplot[fill=cdazul!40] coordinates {\CoordVelPlan};
+\addplot[fill=cdacento] coordinates {\CoordVelReal};
+\legend{Plan,Real}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Velocidad planificada vs. real. Velocidad media en los 6 sprints activos: unos 26 SP por sprint.}
+\end{center}
+
+\subsection{Evolución de SPI y CPI}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[cdplot,ylabel={Índice},ymin=0.5,ymax=1.45,legend pos=north east]
+\addplot[very thick,cdazul,mark=*] coordinates {\CoordSPI};
+\addplot[very thick,cdnaranja,mark=square*] coordinates {\CoordCPI};
+\addplot[dashed,cdverde,thick,domain=0:8] {1};
+\addplot[dashed,cdrojo,thick,domain=0:8] {0.8};
+\legend{SPI,CPI,Meta 1.0,Umbral de acción 0.8}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Tendencia de SPI y CPI por corte}
+\end{center}
+
+\subsection{Curvas PV, EV y AC}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[cdplot,ylabel={Soles},ymin=0,scaled y ticks=false,yticklabel style={/pgf/number format/fixed,/pgf/number format/1000 sep={\,}},legend pos=north west]
+\addplot[thick,dashed,cdazul,mark=o] coordinates {\CoordPVsoles};
+\addplot[very thick,cdacento,mark=*] coordinates {\CoordEVsoles};
+\addplot[very thick,cdrojo,mark=triangle*] coordinates {\CoordACsoles};
+\legend{PV,EV,AC}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Valor planificado, valor ganado y costo real acumulados}
+\end{center}
+
+\subsection{Horas planificadas vs. reales}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[cdplot,xmin=-0.5,xmax=8.5,ybar,bar width=9pt,ylabel={Horas del equipo},ymin=0,ymax=125,legend pos=north east]
+\addplot[fill=cdazul!40] coordinates {\CoordHplan};
+\addplot[fill=cdnaranja] coordinates {\CoordHreal};
+\legend{Plan,Real}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{Esfuerzo por sprint. S6*--S8* no tenían horas en la línea base original.}
+\end{center}
+\Tabla{horas_sprint}
+
+% =====================================================================
+\InformeSprint{0}{Sprint 0: Inicio y planificación}{01/01/2026 -- 06/01/2026}
+\KPI{S0}
+
+\textbf{Completado:} acta de constitución, registro de interesados, enunciado de alcance, EDT, backlog estimado (\SPbase{} SP), cronograma, RACI, presupuesto y registro de riesgos (G01--G09). Repositorio creado en GitHub el 06/01. \textbf{Hito H1 cumplido.}
+
+\textbf{Desviaciones:} ninguna en plazo. CPI alto (menos horas de las previstas) porque se reutilizaron plantillas de gestión.
+
+\textbf{Riesgos:} se identificaron 12 riesgos; R01, R03 y R05 quedaron como prioritarios.
+
+% =====================================================================
+\InformeSprint{1}{Sprint 1: Base de usuarios, onboarding y modelos}{07/01/2026 -- 11/01/2026}
+\KPI{S1}
+
+\textbf{Completado:} US01 autenticación JWT con Swagger (10/01), US04 progresión, US05 mascotas y US06 minijuegos (11/01). En total, 23 de 36 SP.
+
+\textbf{No completado:} US02 perfil (depende del endpoint de países) y US03 onboarding (backend listo, integración frontend pendiente). Pasan a S2.
+
+\textbf{Cambios:} CR-02 aprobado: se elimina la app \texttt{slang\_engine} y la jerga pasa a Preferencias.
+
+\textbf{Análisis:} el SPI quedó por debajo de 0.95 porque las historias de integración frontend--backend se subestimaron. El CPI refleja el esfuerzo de configurar el entorno (Gunicorn, CORS, actualización a Django 6.0.1).
+
+\textbf{Decisión (AC-01, preventiva):} desde S2 las historias de integración se trabajan en pareja (frontend + backend), con el DTO acordado en Swagger antes de codificar.
+
+% =====================================================================
+\InformeSprint{2}{Sprint 2: Simulación con IA y modo historia}{12/01/2026 -- 18/01/2026}
+\KPI{S2}
+
+\textbf{Completado:} US02, US03 (arrastradas de S1), US07 servicio LLM (13/01), US08 chat de simulación con persistencia (17/01), US09 dashboard y modo historia de 6 islas (17/01), US10 tienda y retos (16/01). En total, 50 SP: velocidad récord del proyecto. \textbf{Hito H2 cumplido el 17/01 (un día antes).}
+
+\textbf{No completado:} US11. La detección por regex funciona, pero la lógica de vidas y el resultado de ganar o perder tienen defectos.
+
+\textbf{Cambios:} CR-01 (OpenAI $\rightarrow$ OpenRouter, por costo), CR-03 (tienda de mascotas en progresión) y CR-04 (PythonAnywhere $\rightarrow$ Railway + Vercel, porque el proxy bloqueaba Cloudinary y el LLM).
+
+\textbf{Análisis:} la acción AC-01 recuperó el SPI. Se recuperaron las historias arrastradas y se cumplió el compromiso del sprint.
+
+% =====================================================================
+\InformeSprint{3}{Sprint 3: Mascota 3D, despliegue y quiz}{19/01/2026 -- 25/01/2026}
+\KPI{S3}
+
+\textbf{Completado:} US12 mascota 3D interactiva (19/01), US13 despliegue en producción (20/01) y US21 audio, TTS y tour (CR-05, 20/01). \textbf{Hito H3 (MVP en producción) cumplido el 20/01, 5 días antes.}
+
+\textbf{No completado:} US14 quiz RF-03 (13 SP, ruta crítica). No se inició.
+
+\textbf{Incidentes:} fallas de build en Railway (Pillow), CORS y HTTPS (R04 materializado, AC-02, resuelto el mismo día); campos incorrectos en DTOs de mascotas y tienda (R08 materializado, AC-03).
+
+\textbf{Cambios:} CR-05 aprobado con cargo a la reserva de contingencia (\CostoCRcinco); CR-09 (panel para padres) diferido a la fase 2 (AC-09).
+
+\textbf{Alerta:} desde el 21/01 la actividad del equipo cae a casi cero (disparador de R05). El director informa al patrocinador.
+
+% =====================================================================
+\InformeSprint{4}{Sprint 4: Logros, créditos y control de costos}{26/01/2026 -- 01/02/2026}
+\KPI{S4}
+
+\textbf{Completado:} ninguna historia. Se registraron 6 h de soporte en producción.
+
+\textbf{Análisis:} R05 \textbf{materializado}. Los integrantes no estuvieron disponibles (periodo vacacional y otras obligaciones académicas). El SPI cae por debajo del umbral de acción (0.80). El CPI se mantiene porque casi no hay gasto.
+
+\textbf{Decisión:} se aplica el plan de contingencia de R05: la siguiente semana se reevalúa la disponibilidad y se prepara una propuesta de re-planificación si el SPI sigue en rojo.
+
+% =====================================================================
+\InformeSprint{5}{Sprint 5: Pruebas, documentación y release}{02/02/2026 -- 08/02/2026}
+\KPI{S5}
+
+\textbf{Completado:} ninguna historia (4 h). Al terminar la línea base solo está el \PctBaseEnPlazo{} del alcance (\SPrealSCinco{} de \SPbase{} SP). \textbf{Hito H4 incumplido.}
+
+\textbf{Decisión (AC-05) y cambio CR-06:} el CCB aprueba el 09/02 una nueva línea base del cronograma con tres sprints de recuperación (S6*--S8*). La dedicación sube temporalmente a unas 13 h por persona y semana. El alcance se mantiene sin recortes y el release v1.0 pasa al 27/02/2026.
+
+% =====================================================================
+\InformeSprint{6}{Sprint 6*: Recuperación — quiz RF-03}{09/02/2026 -- 15/02/2026}
+\KPI{S6}
+
+\textbf{Completado:} US14 quiz educativo por edad y categoría, con pistas, retroalimentación y monedas sumadas a los cybercreds (13/02). Mejoras de estilos y TTS de la mascota (14/02).
+
+\textbf{Análisis:} contra la nueva línea base (CR-06), el sprint se cumplió al 100\,\% (13/13 SP). Contra la línea base original, el SPI acumulado empieza a recuperarse. El CPI baja a \CPIsSeis{} (rojo) porque la recuperación consume horas sobre un valor que ya estaba planificado. El director autoriza cubrir la diferencia con la reserva de contingencia (\ReservaCont).
+
+% =====================================================================
+\InformeSprint{7}{Sprint 7*: Recuperación — lógica de juego y logros}{16/02/2026 -- 22/02/2026}
+\KPI{S7}
+
+\textbf{Completado:} US11 vidas y detección de datos sensibles, con la lógica de fin de juego corregida (AC-04, 18/02); US17 créditos y puntaje por nivel (18/02); US15 sistema de logros con desbloqueo automático (22/02). Además, se persisten las preferencias de volumen.
+
+\textbf{Cambios:} CR-10 (pasarela de pagos) rechazado; CR-07 (límite de 10 mensajes y 3 intentos) aprobado.
+
+\textbf{Análisis:} 21/21 SP de la nueva línea base. El CPI sigue por debajo de 0.90 (\CPIsSiete) por el retrabajo de US11 (defectos de S2) y la mayor dedicación de la recuperación. Según el umbral de control (CD-07), se confirma el uso de la reserva de contingencia y se congela todo trabajo fuera del backlog comprometido.
+
+% =====================================================================
+\InformeSprint{8}{Sprint 8*: Recuperación — release v1.0}{23/02/2026 -- 27/02/2026}
+\KPI{S8}
+
+\textbf{Completado:} US16 límites por partida (23/02), US20 mejoras UX y tutorial (25/02), US18 pruebas automatizadas de chat, LLM y quiz (25/02), US19 README y documentación (27/02). \textbf{Release v1.0 el 27/02/2026 (hito H4, +\DiasRetraso{} días).}
+
+\textbf{Incidentes:} URL del API apuntando a localhost en producción (AC-06, 24/02); conflicto entre la lógica de ganar/perder y los logros (AC-07, 27/02). Ambos se corrigieron antes del release.
+
+\textbf{Análisis:} todo el alcance (\SPtotal{} SP) quedó entregado. El SPI vuelve a 1.00 porque EV = PV al terminar todo el trabajo, una limitación conocida del SPI en EVM. Por eso la desviación de plazo se reporta en días (\DiasRetraso).
+
+% =====================================================================
+\InformeSprint{9}{Cierre académico}{01/12/2026 -- 15/12/2026}
+\KPI{C}
+
+\textbf{Completado:} documentación del proyecto, configuración alternativa de despliegue en Render (CR-08), acta de aceptación, informe de cierre, artículo y material de sustentación (G15--G19).
+
+\textbf{Incidente:} se detectaron credenciales de Cloudinary escritas en un documento del repositorio (R07). Acción AC-08: rotar las claves y depurar el archivo.
+
+\textbf{Resultado final:} CPI \CPIfinal{} y desviación de costo \DesvCosto, absorbida por la reserva de contingencia (\ReservaCont). No se usó la reserva de gestión.
+\end{document}
