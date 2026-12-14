@@ -1,0 +1,64 @@
+services:
+  # Backend Web Service (Django)
+  - type: web
+    name: cyberkids-backend
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    region: oregon
+    plan: free
+    branch: main
+    healthCheckPath: /api/simulation/active/
+    startCommand: "bash -lc 'python manage.py migrate --noinput && python manage.py collectstatic --noinput && gunicorn cyberkids.wsgi:application --bind 0.0.0.0:$PORT --workers 3'"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: REDIS_URL
+        sync: false
+
+  # PostgreSQL Database
+  - type: pserv
+    name: cyberkids-db
+    region: oregon
+    plan: free
+    ipAllowList: []
+
+  # Redis (using existing instance or creating new)
+  - type: redis
+    name: cyberkids-redis
+    region: oregon
+    plan: free
+    ipAllowList: []
+
+  # Frontend Static Site (Vue 3 + Vite)
+  - type: web
+    name: cyberkids-frontend
+    env: static
+    buildCommand: "cd frontend/cyberKids && npm install && npm run build"
+    staticPublishPath: ./frontend/cyberKids/dist
+    region: oregon
+    plan: free
+    branch: main
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false
